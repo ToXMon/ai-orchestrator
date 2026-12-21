@@ -5,7 +5,7 @@ This repository is a public reference for designing, prompting, and evaluating A
 ## Find the right context
 
 - Designing a pilot, deciding whether it needs an agent, or adding controls: read [docs/AGENTS.md](docs/AGENTS.md), then [docs/pilot.md](docs/pilot.md).
-- Writing a reusable prompt or acceptance criteria: read [templates/AGENTS.md](templates/AGENTS.md), then open only the relevant template.
+- Personalizing an assistant across providers, writing a reusable prompt, or defining acceptance criteria: read [templates/AGENTS.md](templates/AGENTS.md), then open only the relevant template.
 - Checking provenance or sharing permissions: read [docs/sources.md](docs/sources.md).
 
 ## Apply it at work

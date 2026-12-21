@@ -7,5 +7,6 @@
 - [Agent guide](AGENTS.md): Choose the right context and respect enterprise constraints.
 - [Design and test a workflow](docs/pilot.md): Worked example and decision gates.
 - [Prompt brief](templates/prompt-brief.md): Build a repeatable task prompt.
+- [AI personalization kit](templates/ai-personalization.md): Move your profile and project instructions between assistants.
 - [Pilot scorecard](templates/pilot-scorecard.md): Compare a candidate against a baseline.
 - [Sources and scope](docs/sources.md): Attribution and what is intentionally excluded.

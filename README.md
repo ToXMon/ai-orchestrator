@@ -6,6 +6,7 @@ A practical companion for people building AI workflows at work. Pick one repeata
 | --- | --- |
 | Turn a recurring task into a small AI pilot | [Design and test a workflow](docs/pilot.md) |
 | Write a prompt that another person or model can run | [Prompt brief](templates/prompt-brief.md) |
+| Carry your working preferences between assistants | [AI personalization kit](templates/ai-personalization.md) |
 | Check whether the workflow is ready to use at work | [Pilot scorecard](templates/pilot-scorecard.md) |
 | Give an agent the smallest useful context | [AGENTS.md](AGENTS.md) or [llms.txt](llms.txt) |
 
