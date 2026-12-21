@@ -2,6 +2,8 @@
 
 **Finish with:** A portable profile you’ve approved, an optional project brief, and a before-and-after check. You need one approved assistant. Saved instructions are optional.
 
+**Start with the [Day 8 *Personalise Claude* workbook](../archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf) for step-by-step instructions and screenshots.** Lab 1 sets up saved instructions and tests them; Lab 2 adds project instructions and a fact sheet. The final Claude-specific lab is optional. For ChatGPT, Gemini, or another assistant, follow the same sequence using the [portable guide](../templates/ai-personalization.md). The PDF is Day 8 material despite its original archive path and filename.
+
 ## Do the activity
 
 1. **Run a baseline.** Start a fresh chat without your profile. Disable memory or other personalization if you can, or note what you couldn’t control. Try: “Suggest one AI workflow I can test for a recurring work task. In three bullets, give the first step, what I should measure, and what needs human review.” Save the answer in an approved workspace.
@@ -19,12 +21,13 @@ details, then show me both drafts for approval. Do not save settings or take
 external actions for me.
 ```
 
-## Day 1 sources
+## Workbook and supporting resources
 
 | Resource | When to use it |
 | --- | --- |
-| [Portable personalization guide](../templates/ai-personalization.md) | Start here for the reusable profile, project brief, and validation checks. |
-| [Personalise Claude workbook](../archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf) | For screenshots and a practice run. Lab 1 (pp. 3–6) covers saved instructions and comparison; Lab 2 (pp. 6–12) adds project instructions and a fact sheet. The final lab is optional and Claude-specific. |
+| [Day 8 *Personalise Claude* workbook](../archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf) | Primary step-by-step walkthrough. Lab 1 (pp. 3–6): saved instructions and comparison. Lab 2 (pp. 6–12): project instructions and a fact sheet. |
+| [Portable personalization guide](../templates/ai-personalization.md) | Adapt the setup to your assistant and keep a reusable profile and project brief. |
+
 | [Day 1 session transcript](../archive/day-1/Day_1_AIOP_C2_Session_Transcript%20%282%29.docx) | Search for “make your own operating instructions” for the walkthrough, and “several businesses, roles or audiences” for the Q&A on scope. Treat UI details as historical. |
 | [Day 1 operating instructions template](../archive/day-1/operating_instructions_template.docx) and [longer interview template](../archive/templates/operating_instructions_template.md) | Use if you want more questions before drafting the short provider-neutral profile. |
 | [Day 1 session prompts](../archive/day-1/Day%201%20prompts_%20AI%20Basics%20and%20Your%20AI%20Toolkit%20%28AI%20Orchestrator%20C2%29.docx) | Optional companion for the wider Day 1 exercises. |

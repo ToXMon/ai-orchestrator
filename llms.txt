@@ -4,7 +4,7 @@
 
 ## Start here
 
-- [Personalize your AI system](docs/personalize.md): First activity, with a provider-neutral guide and optional Day 1 sources.
+- [Personalize your AI system](docs/personalize.md): First activity: Day 8 step-by-step workbook, provider-neutral guide, and supporting Day 1 sources.
 - [Task catalog](docs/tasks.md): Choose by goal and check what setup is required.
 - [Private course archive](archive/README.md): Browse by course day in an authorized checkout.
 

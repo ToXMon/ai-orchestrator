@@ -10,10 +10,10 @@ A practical companion for people building AI workflows at work. Pick one repeata
 | Check whether the workflow is ready to use at work | [Pilot scorecard](templates/pilot-scorecard.md) |
 | Give an agent the smallest useful context | [AGENTS.md](AGENTS.md) or [llms.txt](llms.txt) |
 
-**Start with [Activity 01: Personalize your AI system](docs/personalize.md).** Build a portable profile, test it in a fresh chat, and use the Day 1 workbook and transcript if you want a walkthrough. Then pick your next activity from the [task catalog](docs/tasks.md).
+**Start with [Activity 01: Personalize your AI system](docs/personalize.md).** Follow the Day 8 workbook for the step-by-step setup, then use the portable guide to adapt and test it in any assistant. The Day 1 transcript provides background. Then pick your next activity from the [task catalog](docs/tasks.md).
 
 The field guide and templates are original reference materials, not official course notes or company policy. See [sources and scope](docs/sources.md) for the boundary. You do not need to install anything to use the Markdown templates.
 
 ## Private course archive
 
-Browse the [Day 1–7 archive](archive/README.md), including the [Personalise Claude workbook](archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf). Use the [portable personalization kit](templates/ai-personalization.md) to apply the approach in ChatGPT, Claude, or another assistant. Keep the course files in this private repo.
+Browse the [course archive](archive/README.md), including the [Day 8 *Personalise Claude* workbook](archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf). Use the [portable personalization kit](templates/ai-personalization.md) to apply the approach in ChatGPT, Claude, or another assistant. Keep the course files in this private repo.

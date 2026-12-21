@@ -4,7 +4,7 @@ Start with **[01 · Personalize your AI system](personalize.md)**. Then choose t
 
 | I want to… | Open this | Format and setup |
 | --- | --- | --- |
-| **01 · Personalize my AI system** | [Personalization activity](personalize.md) | **Copy and paste.** One approved assistant; saved instructions optional. Includes the guide, workbook, and Day 1 transcript pointers. |
+| **01 · Personalize my AI system** | [Personalization activity](personalize.md) | **Copy and paste.** One approved assistant; saved instructions optional. Follow the Day 8 workbook for the step-by-step setup; use the portable guide to adapt it and the Day 1 transcript for background. |
 | Turn a recurring task into an AI pilot | [Pilot playbook](pilot.md) and [prompt brief](../templates/prompt-brief.md) | **Guided exercise.** Use synthetic inputs in an approved assistant; no connector required. |
 | Learn how to connect tools or use skills | [Day 2 workbook](../archive/day-2/Day-2%20Activity%20Workbook%20-%20Skills%2C%20Connectors%20and%20Workflows%20%28with%20screenshots%29.pdf) | **Guided exercise.** Private course material. Check current account features and connector permissions before following it. Use a sandbox, read-only access, and synthetic data where possible. |
 | Build a workflow for everyday work | [Day 3 session prompts](../archive/day-3/Day%203%20Session%20Prompts.docx) | **Guided exercise.** Private course material. Use an approved assistant; check each exercise for app requirements. |
