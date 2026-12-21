@@ -5,7 +5,9 @@ This private repository contains original guides for designing, prompting, and e
 ## Find the right context
 
 - Designing a pilot, deciding whether it needs an agent, or adding controls: read [docs/AGENTS.md](docs/AGENTS.md), then [docs/pilot.md](docs/pilot.md).
-- Personalizing an assistant across providers, writing a reusable prompt, or defining acceptance criteria: read [templates/AGENTS.md](templates/AGENTS.md), then open only the relevant template.
+- Picking an activity: start with the [task catalog](docs/tasks.md). The first activity is [personalize your AI system](docs/personalize.md).
+- Writing a reusable prompt or defining acceptance criteria: read [templates/AGENTS.md](templates/AGENTS.md), then open only the relevant template.
+- Finding original course material: read [archive/AGENTS.md](archive/AGENTS.md) before opening the relevant source.
 - Checking provenance or sharing permissions: read [docs/sources.md](docs/sources.md).
 
 ## Apply it at work

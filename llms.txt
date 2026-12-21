@@ -4,6 +4,10 @@
 
 ## Start here
 
+- [Personalize your AI system](docs/personalize.md): First activity, with a provider-neutral guide and optional Day 1 sources.
+- [Task catalog](docs/tasks.md): Choose by goal and check what setup is required.
+- [Private course archive](archive/README.md): Browse by course day in an authorized checkout.
+
 - [Agent guide](AGENTS.md): Choose the right context and respect enterprise constraints.
 - [Design and test a workflow](docs/pilot.md): Worked example and decision gates.
 - [Prompt brief](templates/prompt-brief.md): Build a repeatable task prompt.

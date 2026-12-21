@@ -12,6 +12,6 @@ This is a snapshot of the local Outskill course archive. Keep it private. Use th
 | [6](day-6/) | Agents and automation; [IST session files](day-6/ist/) |
 | [7](day-7/) | AI opportunities and problem framing |
 
-For personalization, start with the [original workbook](day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf). Use the [portable personalization kit](../templates/ai-personalization.md) for a provider-neutral profile and project brief.
+For personalization, start with [Activity 01](../docs/personalize.md). It pairs the portable guide with the [original workbook](day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf), transcript pointers, and a before-and-after test. For other goals, use the [task catalog](../docs/tasks.md).
 
 Also included: [NotebookLM studio exports](studio/), [summary and Q&A](notes/), the [operating instructions template](templates/), [download provenance](outskill-downloads.tsv), and the [retained duplicate](%5Fduplicates/). This snapshot does not add session recordings or the separate Build Sprint.

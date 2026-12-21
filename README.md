@@ -10,7 +10,7 @@ A practical companion for people building AI workflows at work. Pick one repeata
 | Check whether the workflow is ready to use at work | [Pilot scorecard](templates/pilot-scorecard.md) |
 | Give an agent the smallest useful context | [AGENTS.md](AGENTS.md) or [llms.txt](llms.txt) |
 
-**Try this first:** Use synthetic internal support tickets to test a prompt that suggests a category and drafts a reply. Keep a person in charge of routing and sending. The [worked example](docs/pilot.md) shows what to measure and when to stop.
+**Start with [Activity 01: Personalize your AI system](docs/personalize.md).** Build a portable profile, test it in a fresh chat, and use the Day 1 workbook and transcript if you want a walkthrough. Then pick your next activity from the [task catalog](docs/tasks.md).
 
 The field guide and templates are original reference materials, not official course notes or company policy. See [sources and scope](docs/sources.md) for the boundary. You do not need to install anything to use the Markdown templates.
 
