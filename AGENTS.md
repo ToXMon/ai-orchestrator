@@ -1,6 +1,6 @@
 # Agent guide
 
-This repository is a public reference for designing, prompting, and evaluating AI workflows at work. It contains no company policy, deployment configuration, or private course files.
+This private repository contains original guides for designing, prompting, and evaluating AI workflows at work, plus a separate [course archive](archive/README.md). It contains no company policy or deployment configuration. Use the original templates for enterprise adaptation; keep the archived course files private.
 
 ## Find the right context
 
@@ -16,4 +16,4 @@ Return a usable artifact: a workflow sketch, prompt, or scorecard. Include assum
 
 ## Maintain this repo
 
-Before editing, read this file, then the nearest scoped `AGENTS.md`. Update the closest index when a meaningful change moves or adds an entry point. Do not copy in private training material, work content, credentials, or internal links. This hierarchy follows the [DOX approach](https://github.com/agent0ai/dox); no runtime is required.
+Before editing, read this file, then the nearest scoped `AGENTS.md`. Update the closest index when a meaningful change moves or adds an entry point. Keep permissioned course materials under `archive/`. Do not add other private training material, work content, credentials, or unrelated internal links. This hierarchy follows the [DOX approach](https://github.com/agent0ai/dox); no runtime is required.

@@ -12,4 +12,8 @@ A practical companion for people building AI workflows at work. Pick one repeata
 
 **Try this first:** Use synthetic internal support tickets to test a prompt that suggests a category and drafts a reply. Keep a person in charge of routing and sending. The [worked example](docs/pilot.md) shows what to measure and when to stop.
 
-These are original reference materials, not official Outskill course notes or company policy. See [sources and scope](docs/sources.md) for the boundary. You do not need to install anything to use the Markdown templates.
+The field guide and templates are original reference materials, not official course notes or company policy. See [sources and scope](docs/sources.md) for the boundary. You do not need to install anything to use the Markdown templates.
+
+## Private course archive
+
+Browse the [Day 1–7 archive](archive/README.md), including the [Personalise Claude workbook](archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf). Use the [portable personalization kit](templates/ai-personalization.md) to apply the approach in ChatGPT, Claude, or another assistant. Keep the course files in this private repo.
