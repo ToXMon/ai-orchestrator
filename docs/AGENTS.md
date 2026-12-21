@@ -1,7 +1,7 @@
 # Playbooks
 
 - [Task catalog](tasks.md): route by goal and identify prerequisites.
-- [Personalize your AI system](personalize.md): first activity, with the Day 8 setup workbook, portable instructions, and supporting Day 1 references.
+- [Personalize your AI system](personalize.md): first activity: draft a work profile with the Week 1 interview, apply and test it with Day 8, then add project context if needed.
 
 - [Pilot guide](pilot.md): choose a workflow shape, design a safe first test, and decide whether to expand.
 - [Sources and scope](sources.md): what this repo is and what it does not redistribute.

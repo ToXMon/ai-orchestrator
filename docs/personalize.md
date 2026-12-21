@@ -2,14 +2,16 @@
 
 **Finish with:** A portable profile you’ve approved, an optional project brief, and a before-and-after check. You need one approved assistant. Saved instructions are optional.
 
-**Start with the [Day 8 *Personalise Claude* workbook](../archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf) for step-by-step instructions and screenshots.** Lab 1 sets up saved instructions and tests them; Lab 2 adds project instructions and a fact sheet. The final Claude-specific lab is optional. For ChatGPT, Gemini, or another assistant, follow the same sequence using the [portable guide](../templates/ai-personalization.md). The PDF is Day 8 material despite its original archive path and filename.
+**Week 1 helps you write your work profile. Day 8 shows you where to put it and how to test it.** Use the [Week 1 operating instructions interview](../archive/templates/operating_instructions_template.md) to draft one short profile, then use it in place of the sample instructions in [Day 8 Lab 1](../archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf). You don’t need a second profile or answers to all 12 sections. Lab 2 adds context for one project; the final Claude-specific lab is optional. For ChatGPT, Gemini, or another assistant, use the same sequence with the [portable guide](../templates/ai-personalization.md). The workbook is Day 8 material despite its original filename.
 
 ## Do the activity
 
-1. **Run a baseline.** Start a fresh chat without your profile. Disable memory or other personalization if you can, or note what you couldn’t control. Try: “Suggest one AI workflow I can test for a recurring work task. In three bullets, give the first step, what I should measure, and what needs human review.” Save the answer in an approved workspace.
-2. **Create your profile.** Open the [portable guide](../templates/ai-personalization.md). Fill in its profile by hand, or paste the interview prompt below. Keep only lasting preferences in the profile. Put project facts, approved sources, and deliverable rules in the separate brief. For a shared account, use a per-chat or project brief rather than a personal account-wide profile.
-3. **Apply it.** Put the profile in your assistant’s saved instructions if available, or paste it at the top of a fresh chat. Keep your plain-text master copy so you can reuse it in Claude, ChatGPT, Gemini, or another approved assistant. For work, describe your role in general terms and use fictional examples until data use is approved.
-4. **Rerun and check.** Repeat the baseline prompt with the same model and settings. Does the answer reflect the role and priorities you actually supplied? Does it follow your format and leave decisions with a human? Then try one request whose project brief lacks a necessary fact. It should ask or flag the gap, not invent an answer. Keep the profile if usefulness improves without lowering accuracy or blurring boundaries. Change one line at a time if it misses.
+1. **Week 1: Draft your work profile.** Start with recurring tasks, preferred outputs, when to push back, what counts as evidence, and which actions require approval. Use the Week 1 interview or the shorter prompt below. For example: “Help me review designs and draft architecture decisions. Lead with a recommendation and its tradeoffs. Separate evidence from assumptions. Challenge one consequential assumption. Draft only; I own decisions and external actions.”
+2. **Day 8 Lab 1: Capture a baseline before applying the profile.** In a fresh chat in an approved assistant, try: “Review a fictional proposal to replace a nightly batch job with an event-driven workflow. What would you recommend, and what would you need to know first?” Disable other personalization if possible, or note what you couldn’t control.
+3. **Apply the profile and repeat the test.** Save it as instructions, or paste it at the top of a fresh chat if saved instructions are unavailable or the account is shared. Use the same prompt, model, and comparable settings. Look for a clear recommendation, useful tradeoffs, and explicit unknowns. If it misses, change one instruction and rerun the test.
+4. **Day 8 Lab 2: Add a brief for one project when you need it.** The profile says *how to review a design*. The brief says *what this design is trying to achieve*, which constraints apply, and which sources to use. Test one question the brief can answer and one it can’t. The assistant should flag the missing fact rather than guess.
+
+Keep a plain-text master copy in approved storage. Leave internal architecture, company documents, and regulated data out of general saved instructions. Use actual project material only where company policy permits it.
 
 ```text
 Interview me to create portable instructions for an AI assistant. Ask one
@@ -27,11 +29,10 @@ external actions for me.
 | --- | --- |
 | [Day 8 *Personalise Claude* workbook](../archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf) | Primary step-by-step walkthrough. Lab 1 (pp. 3–6): saved instructions and comparison. Lab 2 (pp. 6–12): project instructions and a fact sheet. |
 | [Portable personalization guide](../templates/ai-personalization.md) | Adapt the setup to your assistant and keep a reusable profile and project brief. |
-
 | [Day 1 session transcript](../archive/day-1/Day_1_AIOP_C2_Session_Transcript%20%282%29.docx) | Search for “make your own operating instructions” for the walkthrough, and “several businesses, roles or audiences” for the Q&A on scope. Treat UI details as historical. |
-| [Day 1 operating instructions template](../archive/day-1/operating_instructions_template.docx) and [longer interview template](../archive/templates/operating_instructions_template.md) | Use if you want more questions before drafting the short provider-neutral profile. |
+| [Week 1 operating instructions interview](../archive/templates/operating_instructions_template.md) and [Day 1 Word template](../archive/day-1/operating_instructions_template.docx) | Draft the work profile you’ll use in Day 8 Lab 1. Skip sections that don’t apply. |
 | [Day 1 session prompts](../archive/day-1/Day%201%20prompts_%20AI%20Basics%20and%20Your%20AI%20Toolkit%20%28AI%20Orchestrator%20C2%29.docx) | Optional companion for the wider Day 1 exercises. |
 
-**For an agent guiding this activity:** Start with the portable guide and ask the user the interview questions. Open only the relevant workbook or transcript sections if needed and permitted. Never send the archive to another service or store the user’s completed profile in this repo. Give the user the approved text to apply themselves.
+**For an agent guiding this activity:** Use the Week 1 interview or the shorter prompt above to draft one profile. Carry that same draft into Day 8 Lab 1 for setup and testing. Open only the relevant workbook or transcript sections if needed and permitted. Never send the archive to another service or store the user’s completed profile in this repo. Give the user the approved text to apply themselves.
 
 Next: [Choose another task](tasks.md).

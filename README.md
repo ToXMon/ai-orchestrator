@@ -10,7 +10,7 @@ A practical companion for people building AI workflows at work. Pick one repeata
 | Check whether the workflow is ready to use at work | [Pilot scorecard](templates/pilot-scorecard.md) |
 | Give an agent the smallest useful context | [AGENTS.md](AGENTS.md) or [llms.txt](llms.txt) |
 
-**Start with [Activity 01: Personalize your AI system](docs/personalize.md).** Follow the Day 8 workbook for the step-by-step setup, then use the portable guide to adapt and test it in any assistant. The Day 1 transcript provides background. Then pick your next activity from the [task catalog](docs/tasks.md).
+**Start with [Activity 01: Personalize your AI system](docs/personalize.md).** Draft your work profile with the Week 1 operating instructions, then use Day 8 to apply and test that same profile. Add project-specific context separately when you need it. For more activities, browse the [task catalog](docs/tasks.md).
 
 The field guide and templates are original reference materials, not official course notes or company policy. See [sources and scope](docs/sources.md) for the boundary. You do not need to install anything to use the Markdown templates.
 
