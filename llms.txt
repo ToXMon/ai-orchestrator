@@ -1,0 +1,11 @@
+# AI Orchestrator: enterprise field guide
+
+> Original guides and templates for designing, prompting, and evaluating AI workflows at work. Start with synthetic examples; the guides do not grant approval to use company data or tools.
+
+## Start here
+
+- [Agent guide](AGENTS.md): Choose the right context and respect enterprise constraints.
+- [Design and test a workflow](docs/pilot.md): Worked example and decision gates.
+- [Prompt brief](templates/prompt-brief.md): Build a repeatable task prompt.
+- [Pilot scorecard](templates/pilot-scorecard.md): Compare a candidate against a baseline.
+- [Sources and scope](docs/sources.md): Attribution and what is intentionally excluded.
