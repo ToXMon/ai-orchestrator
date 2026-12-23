@@ -1,6 +1,6 @@
 # AI Orchestrator
 
-Local archive of the [Outskill AI Orchestrator Bootcamp](https://platform.outskill.com/c/resources-and-recordings-b485e9), Days 1 through 7. The [AI Orchestrator NotebookLM notebook](https://notebook.google.com/notebook/c71f2e65-45a5-4777-b819-9a52160182f4) is a separate source for the studio outputs and notes below.
+Local archive of the [Outskill AI Orchestrator Bootcamp](https://platform.outskill.com/c/resources-and-recordings-b485e9), Days 1 through 10 (Week 1 plus Build Sprint Days 1–3). The [AI Orchestrator NotebookLM notebook](https://notebook.google.com/notebook/c71f2e65-45a5-4777-b819-9a52160182f4) is a separate source for the studio outputs and notes below.
 
 ## Class materials
 
@@ -12,9 +12,21 @@ Local archive of the [Outskill AI Orchestrator Bootcamp](https://platform.outski
 | [Day 4: AI Image, Video & Audio](./day-4/) | 7 files: pre-read, post-read, workbook, beginner's guide, workflow steps and links, Q&A, transcript | [Day 4 transcript](./day-4/Day_4_AIOP_C2_Session_Transcript%20%281%29.docx) |
 | [Day 5: Vibe Coding & Voice Agents](./day-5/) | 6 files: pre-read, post-read, workbook, session resources, Q&A, transcript | [Day 5 transcript](./day-5/Day_5_AIOP_C2_Session_Transcript%20%281%29.docx) |
 | [Day 6: Your First AI Employee & AI Automations](./day-6/) | 7 files: pre-read, shared workbook, and five files in [`ist/`](./day-6/ist/) (two post-reads, a deck, and two transcripts). The [EST post-class lesson](https://platform.outskill.com/c/resources-and-recordings-b485e9/sections/1253158/lessons/5092432) only listed the shared workbook when checked. | IST: [Session 1](./day-6/ist/Day_6_AIOP_C2_Session_1_Transcript%20_IST%20%281%29.docx), [Session 2](./day-6/ist/Day_6_Session_2_AIOP_C2_Session_Transcript_IST.docx) |
-| [Day 7: Make Money with AI & Solve Problems Like an AI Orchestrator](./day-7/) | 2 PDFs: *Make Money with AI* and *Solve Problems Like an AI Orchestrator*. Outskill lists both under Pre-Reads. | The [post-class lesson](https://platform.outskill.com/c/resources-and-recordings-b485e9/sections/1253159/lessons/4848957) was empty on December 20, 2026. |
+| [Day 7: Make Money with AI & Solve Problems Like an AI Orchestrator](./day-7/) | 5 files: *Make Money with AI* post-read and deck, *Solve Problems Like an AI Orchestrator* pre-read, [EST Session 2 cleaned notes](./day-7/AI_Orchestrator_Day7_Session2_Notes_Solving_Problems_Like_an_AI_Orchestrator.pdf), and transcript | [EST Session 2 transcript](./day-7/Day_7_EST_Session_2_Transcript.docx) |
+| [Day 8: Build Sprint Day 1 — Personalizing Your AI](./day-8/) | 2 files: [Day 1 recap HTML deck (*From prompting to briefing*)](./day-8/Day_1_Recap_From_Prompting_to_Briefing.html) and transcript. Outskill reuses the [Day 1 *Personalise Claude* workbook](./day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf). | [Day 8 transcript](./day-8/Day_8_Live_Session_Transcript.docx) |
+| [Day 9: Build Sprint Day 2 — Skills, Connectors & Workflows](./day-9/) | 2 files: [Skills, Connectors and Workflows Activity Workbook](./day-9/Skills_Connectors_and_Workflows_Activity_Workbook.pdf) (21 pages) and live session transcript | [Day 9 transcript](./day-9/Day_9_Live_Session_Transcript.docx) |
+| [Day 10: Build Sprint Day 3 — AI Commercial in Google Flow](./day-10/) | 1 file: [AI Commercial in Google Flow Activity Workbook](./day-10/AI_Commercial_in_Google_Flow_Activity_Workbook.pdf) (26 pages, SpringWave ad) | — |
 
-[outskill-downloads.tsv](./outskill-downloads.tsv) records the source URLs and local filenames for the 36 added files. The six existing Day 1 and Day 2 files matched their LMS attachments byte-for-byte and were kept in place. The archive does not include session recordings or the separate Build Sprint.
+## Playbooks & reference guides
+
+- [Make better decisions with AI](./playbooks/Make_Better_Decisions_with_AI_Playbook.pdf): Outskill learner playbook (13 pages, 19 Nov 2026) covering decision briefs, steelmanning, weighted criteria, pre-mortems, and small tests.
+- [AI Strategy at Work: Cheat Sheet](./playbooks/AI_Strategy_at_Work_Cheat_Sheet.pdf): MasterClass cheat sheet (4 pages) with the *AI Wins Dashboard* template and *AI Task Augmentation Analyst* custom GPT setup instructions.
+- [media-director skill](./playbooks/media-director-skill.md): Harness-agnostic AI film and image directing skill (excavate, brief card, lookbook, shot list, capped stills, separate judge loop, taste ledger).
+- [AgentValley AI Readiness and Audit Form](./playbooks/AgentValley_AI_Readiness_and_Audit_Form.pdf): 9-page discovery form (Q1–Q12) for scoping AI transformation plans.
+- [AgentValley: The AI Content System](./playbooks/AgentValley_The_AI_Content_System.pdf): 22-page deck by Uttam Gupta covering done-for-you AI content and personal branding.
+- [AgentValley Client Case Studies](./playbooks/AgentValley_Client_Case_Studies.pdf): 36-page record of nine AI transformation projects (Altek Metalcasters, Shapoorji Pallonji, Adwizr, Gibbs Gillespie, ISKCON Temple Library, Ethames, Defne Incekara, Growthschool, Culinary School Mumbai).
+
+[outskill-downloads.tsv](./outskill-downloads.tsv) records the source URLs and local filenames for the 36 LMS-downloaded files. The six existing Day 1 and Day 2 files matched their LMS attachments byte-for-byte and were kept in place. The archive does not include session recordings.
 
 ## Online resources
 

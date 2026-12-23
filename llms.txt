@@ -6,7 +6,7 @@
 
 - [Personalize your AI system](docs/personalize.md): First activity: draft a work profile with Week 1, then apply and test it with Day 8. Keep project context separate.
 - [Task catalog](docs/tasks.md): Choose by goal and check what setup is required.
-- [Private course archive](archive/README.md): Browse by course day in an authorized checkout.
+- [Private course archive](archive/README.md): Days 1–10 (Week 1 + Build Sprint Days 1–3), NotebookLM exports, and standalone playbooks/skills in an authorized checkout.
 
 - [Agent guide](AGENTS.md): Choose the right context and respect enterprise constraints.
 - [Design and test a workflow](docs/pilot.md): Worked example and decision gates.

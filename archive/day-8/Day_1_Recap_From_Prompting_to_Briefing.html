@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F2EA">
+  <title>Day 1 recap: from prompting to briefing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       THEME TOKENS
+       Adapt slide-scale type within the stated ranges; keep the palette exact.
+       ========================================================= */
+    :root {
+      /* Shared lime/green palette. Identity-free. */
+      --lesson-accent: #B8EF43;
+      --green: #0B6B0B;
+      --ink: #0B0E0B;
+      --muted: #61675E;
+      --sage: #DDE8D5;
+      --sage-line: #B9C8B3;
+      --number: #E3EBD9;
+      --line: #DDD9CF;
+      --card: #F0EEE7;
+      --paper: #F5F2EA;
+      --surface: #FFFFFF;
+      --stage-bg: #DDD9CF;
+      --grid-alpha: 0;            /* faint lime grid on the canvas; 0 = off */
+      --glow-alpha: 0.07;         /* soft lime glow at top-right */
+      --font-display: "Fira Sans", sans-serif;
+      --font-body: "Fira Sans", sans-serif;
+      --type-hero: 104px;
+      --type-heading: 66px;
+      --type-body: 34px;
+      --type-meta: 20px;
+      --slide-pad-x: 96px;
+      --slide-pad-y: 76px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* =========================================================
+       RESET
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    button, input, textarea { font: inherit; }
+
+    /* =========================================================
+       FIXED 16:9 STAGE
+       Adapted from zarazhangrui/frontend-slides (MIT).
+       Do not replace this with responsive slide reflow.
+       ========================================================= */
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--stage-bg, #000);
+    }
+
+    body {
+      color: var(--lesson-text-on-dark);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck-viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--stage-bg, #000);
+    }
+
+    .deck-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      background: var(--slide-bg, #fff);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      display: block;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      background: var(--slide-bg, #fff);
+    }
+
+    .slide.active,
+    .slide.visible {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+    }
+
+    img,
+    video,
+    canvas,
+    svg {
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    /* =========================================================
+       SLIDE FOUNDATION
+       ========================================================= */
+    .slide {
+      padding: var(--slide-pad-y) var(--slide-pad-x);
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(11, 107, 11, var(--grid-alpha)) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11, 107, 11, var(--grid-alpha)) 1px, transparent 1px),
+        radial-gradient(circle at 88% 14%, rgba(184, 239, 67, var(--glow-alpha)), transparent 23%),
+        var(--lesson-background);
+      background-size: 64px 64px, 64px 64px, auto, auto;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      left: var(--slide-pad-x);
+      right: var(--slide-pad-x);
+      bottom: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--lesson-accent) 0 12%, var(--line) 12% 100%);
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Neutral brand mark: a short lime rule. No logo, no organisation name. */
+    .brand-mark {
+      width: 120px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--lesson-accent);
+    }
+
+    .eyebrow {
+      color: var(--lesson-accent);
+      font-size: var(--type-meta);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 0.98;
+      text-wrap: balance;
+    }
+
+    h1 { max-width: 1500px; font-size: var(--type-hero); }
+    h2 { max-width: 1420px; font-size: var(--type-heading); line-height: 1.05; }
+    h3 { font-size: 42px; line-height: 1.1; }
+
+    p, li {
+      color: var(--lesson-primary);
+      font-size: var(--type-body);
+      line-height: 1.42;
+    }
+
+    strong { color: var(--lesson-text-on-dark); font-weight: 700; }
+    .accent { color: var(--lesson-accent); }
+
+    .slide-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+      color: var(--lesson-primary);
+      font-size: var(--type-meta);
+      letter-spacing: 0.04em;
+    }
+
+    .slide-number {
+      color: var(--lesson-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .title-layout {
+      justify-content: space-between;
+      padding-bottom: 88px;
+    }
+
+    .title-copy {
+      display: grid;
+      gap: 32px;
+      align-content: center;
+      max-width: 1540px;
+      flex: 1;
+    }
+
+    .title-copy p { max-width: 1060px; font-size: 42px; }
+
+    .title-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--lesson-primary);
+      font-size: var(--type-meta);
+    }
+
+    .title-meta::before {
+      content: "";
+      width: 92px;
+      height: 6px;
+      background: var(--lesson-accent);
+    }
+
+    .content-layout {
+      gap: 54px;
+      padding-bottom: 78px;
+    }
+
+    .content-header {
+      display: grid;
+      gap: 18px;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .panel {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      padding: 46px;
+      border: 1px solid var(--lesson-border);
+      border-radius: 10px;
+      background: var(--card);
+    }
+
+    .panel--green {
+      border-color: var(--sage-line);
+      background: var(--sage);
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 100%;
+      background: var(--lesson-primary);
+    }
+
+    .panel--green::before { background: var(--lesson-accent); }
+    .panel h3 { margin-bottom: 26px; }
+    .panel p { max-width: 680px; }
+
+    .step-list {
+      display: grid;
+      gap: 22px;
+      margin-top: 28px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .step-list li {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .step-list span {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--lesson-border-soft);
+      border-radius: 2px;
+      color: var(--lesson-accent);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .closing-layout {
+      align-items: flex-start;
+      justify-content: center;
+      gap: 40px;
+      padding-bottom: 82px;
+    }
+
+    .closing-layout h2 { max-width: 1320px; font-size: 96px; }
+
+    .primary-action {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      min-height: 72px;
+      padding: 18px 28px;
+      border: 1px solid var(--lesson-border);
+      border-radius: 2px;
+      background: var(--lesson-accent);
+      color: var(--ink);
+      font-size: 28px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* =========================================================
+       SELECTABLE DESIGN FAMILIES (all light)
+       Set data-theme on <body>. Omit for the default "ivory".
+       ========================================================= */
+    /* ivory (default): warm editorial paper. Tokens live in :root.
+       Aliases are resolved on <body> so per-theme overrides propagate. */
+    body {
+      --slide-bg: var(--paper);
+      --lesson-primary: var(--muted);
+      --lesson-secondary: var(--sage);
+      --lesson-background: var(--paper);
+      --lesson-text-on-light: var(--ink);
+      --lesson-text-on-dark: var(--ink);
+      --lesson-panel: var(--card);
+      --lesson-border: var(--line);
+      --lesson-border-soft: var(--sage-line);
+    }
+
+    /* paper: clean white, cooler greys, crisp product feel. */
+    body[data-theme="paper"] {
+      --paper: #FFFFFF;
+      --card: #F6F7F5;
+      --line: #E3E5E0;
+      --sage: #EAF2E3;
+      --sage-line: #CFDCC6;
+      --number: #EEF2EA;
+      --muted: #5B6159;
+      --stage-bg: #ECEEEA;
+      --glow-alpha: 0.05;
+    }
+
+    /* sage: pale green canvas, calmer, good for concept lessons. */
+    body[data-theme="sage"] {
+      --paper: #EEF3EA;
+      --card: #E4ECDE;
+      --line: #CFDAC7;
+      --sage: #D4E3CB;
+      --sage-line: #AFC4A4;
+      --number: #D9E6D0;
+      --stage-bg: #D5DFCD;
+      --glow-alpha: 0.10;
+    }
+
+    /* grid: white with a faint green grid and stronger lime glow. Technical, for workflow/build lessons. */
+    body[data-theme="grid"] {
+      --paper: #FCFCFA;
+      --card: #F4F6F1;
+      --line: #DDE2D8;
+      --stage-bg: #E6E9E2;
+      --grid-alpha: 0.08;
+      --glow-alpha: 0.12;
+    }
+
+    strong { color: var(--ink); }
+    .accent { color: var(--green); }
+    .eyebrow { color: var(--green); }
+    .slide-kicker { color: var(--muted); }
+    .slide-number { color: var(--green); }
+    .title-meta { color: var(--muted); }
+    .panel {
+      border-color: var(--line);
+      background: var(--card);
+    }
+    .panel--green {
+      border-color: var(--sage-line);
+      background: var(--sage);
+    }
+    .panel::before { background: var(--sage-line); }
+    .panel--green::before { background: var(--green); }
+    .step-list span {
+      border-color: var(--sage-line);
+      color: var(--green);
+    }
+
+    /* Light-family authoring primitives */
+    .marker {
+      padding: 0 0.08em 0.02em;
+      color: var(--ink);
+      background: var(--lesson-accent);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .watermark {
+      position: absolute;
+      right: 68px;
+      bottom: 34px;
+      z-index: 0;
+      color: var(--number);
+      font-size: 230px;
+      font-weight: 700;
+      line-height: 0.8;
+      letter-spacing: -0.08em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .ed-icon-tile {
+      display: grid;
+      place-items: center;
+      width: 156px;
+      height: 156px;
+      border: 1px solid var(--sage-line);
+      border-radius: 12px;
+      background: var(--sage);
+      color: var(--green);
+      box-shadow: 0 18px 52px rgba(11, 107, 11, 0.12);
+    }
+
+    .ed-icon-tile svg {
+      width: 74px;
+      height: 74px;
+      stroke: currentColor;
+    }
+
+    .ed-statement-layout {
+      align-items: flex-start;
+      justify-content: center;
+      max-width: 1520px;
+      padding-bottom: 78px;
+    }
+
+    .ed-statement-layout h1,
+    .ed-statement-layout h2 {
+      max-width: 1500px;
+      font-size: 86px;
+      line-height: 1.01;
+    }
+
+    .ed-demo-layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 74px;
+      align-items: center;
+      padding-bottom: 78px;
+    }
+
+    .ed-demo-copy {
+      display: grid;
+      gap: 22px;
+      max-width: 1120px;
+    }
+
+    .ed-demo-copy h2 { font-size: 74px; }
+
+    .ed-proof-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(480px, 1.1fr);
+      gap: 76px;
+      align-items: center;
+      padding-bottom: 78px;
+    }
+
+    .ed-proof-layout figure {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: 0 22px 60px rgba(11, 14, 11, 0.13);
+    }
+
+    .ed-proof-layout figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .ed-recap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 54px;
+      margin-top: 36px;
+      border-top: 1px solid var(--line);
+    }
+
+    .ed-recap-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 16px;
+      align-items: center;
+      min-height: 72px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 28px;
+    }
+
+    .ed-recap-item::before {
+      content: "●";
+      color: var(--green);
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .ed-scale {
+      display: grid;
+      grid-template-columns: repeat(10, 72px);
+      gap: 14px;
+      margin-top: 42px;
+    }
+
+    .ed-scale span {
+      display: grid;
+      place-items: center;
+      height: 64px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .ed-scale span.active {
+      border-color: var(--lesson-accent);
+      background: var(--lesson-accent);
+    }
+
+    /* =========================================================
+       ENTRANCE MOTION
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 520ms var(--ease-out),
+        transform 520ms var(--ease-out);
+    }
+
+    .slide.visible .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.visible .reveal:nth-child(2) { transition-delay: 80ms; }
+    .slide.visible .reveal:nth-child(3) { transition-delay: 150ms; }
+    .slide.visible .reveal:nth-child(4) { transition-delay: 220ms; }
+
+    /* =========================================================
+       CONTROLS OUTSIDE THE STAGE
+       ========================================================= */
+    .deck-controls {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      transform: translateX(-50%);
+      border: 1px solid var(--lesson-border);
+      border-radius: 4px;
+      background: rgba(33, 34, 35, 0.94);
+      opacity: 0.18;
+      transition: opacity 200ms ease;
+    }
+
+    .deck-controls:hover,
+    .deck-controls:focus-within { opacity: 1; }
+
+    .deck-controls button {
+      min-width: 46px;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--lesson-border-soft);
+      border-radius: 4px;
+      background: var(--lesson-panel);
+      color: var(--lesson-text-on-dark);
+      cursor: pointer;
+    }
+
+    .deck-controls button:hover,
+    .deck-controls button:focus-visible {
+      outline: none;
+      border-color: var(--lesson-accent);
+      color: var(--lesson-accent);
+    }
+
+    .page-indicator {
+      min-width: 84px;
+      color: var(--lesson-primary);
+      text-align: center;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .deck-progress {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 1002;
+      width: 0;
+      height: 3px;
+      background: var(--lesson-accent);
+      transition: width 280ms var(--ease-out);
+    }
+
+    /* =========================================================
+       INLINE EDITING
+       ========================================================= */
+    .edit-hotzone {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 10000;
+      width: 80px;
+      height: 80px;
+      cursor: pointer;
+    }
+
+    .edit-toggle {
+      position: fixed;
+      left: 18px;
+      top: 18px;
+      z-index: 10001;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--lesson-border-soft);
+      border-radius: 4px;
+      background: var(--lesson-panel);
+      color: var(--lesson-text-on-dark);
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      transition: opacity 200ms ease;
+    }
+
+    .edit-toggle.show,
+    .edit-toggle.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .editing [data-editable] {
+      outline: 2px dashed var(--lesson-accent);
+      outline-offset: 5px;
+      cursor: text;
+    }
+
+    /* =========================================================
+       PRINT AND REDUCED MOTION
+       ========================================================= */
+    @media print {
+      html, body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+      }
+
+      .deck-viewport { position: static; overflow: visible; background: #fff; }
+      .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+
+      .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      .deck-controls, .deck-progress, .edit-hotzone, .edit-toggle { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+      }
+    }
+  
+    /* Deck-specific additions */
+    .content-header .sub, .stmt-sub { max-width: 1400px; color: var(--muted); font-size: 34px; }
+    .stmt-sub { margin-top: 36px; }
+    .cards { display: grid; gap: 24px; flex: 1; min-height: 0; align-content: start; }
+    .cards-3 { grid-template-columns: repeat(3, 1fr); }
+    .cards-4 { grid-template-columns: repeat(4, 1fr); }
+    .cards-5 { grid-template-columns: repeat(5, 1fr); }
+    .card { display: grid; align-content: start; gap: 16px; padding: 38px 34px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+    .card .num { color: var(--green); font-size: 30px; font-weight: 700; }
+    .card h3 { font-size: 40px; }
+    .cards-5 .card h3 { font-size: 36px; }
+    .card p { font-size: 30px; line-height: 1.35; color: var(--ink); }
+    .card p.eg { color: var(--muted); font-size: 30px; font-style: italic; }
+    .ed-icon-tile.small { width: 96px; height: 96px; box-shadow: none; }
+    .ed-icon-tile.small svg { width: 48px; height: 48px; }
+    .prompt-card { padding: 48px 60px; border: 1px solid var(--line); border-left: 10px solid var(--lesson-accent); border-radius: 10px; background: var(--surface); box-shadow: 0 22px 60px rgba(11,14,11,.10); max-width: 1500px; }
+    .prompt-card figcaption { margin-bottom: 18px; color: var(--green); font-size: 20px; font-weight: 700; letter-spacing: .16em; }
+    .prompt-card blockquote { color: var(--ink); font-size: 42px; line-height: 1.35; }
+    .compare .said { color: var(--ink); font-size: 38px; line-height: 1.38; }
+    .compare .panel { padding: 46px 50px 46px 58px; }
+    .formula { display: grid; gap: 14px; padding: 44px 60px; border-left: 10px solid var(--lesson-accent); background: var(--surface); border-radius: 10px; box-shadow: 0 22px 60px rgba(11,14,11,.10); }
+    .formula p { color: var(--ink); font-size: 40px; line-height: 1.3; }
+    .formula b { color: var(--green); }
+    .foot { color: var(--muted); font-size: 30px; }
+    .ed-recap-grid { margin-top: 0; }
+    .ed-recap-item { font-size: 34px; min-height: 92px; }
+    .content-layout { justify-content: center; }
+    .content-layout > .slide-kicker { position: absolute; top: 0; left: 0; right: 0; }
+    .compare { flex: 0 0 auto; min-height: 380px; }
+    .cards { flex: 0 0 auto; }
+    .card h3 { font-size: 48px; }
+    .card p, .card p.eg { font-size: 34px; }
+    .cards-5 .card h3 { font-size: 40px; }
+    .cards-5 .card p { font-size: 31px; }
+    .prompt-card blockquote { font-size: 50px; }
+    .formula p { font-size: 48px; }
+    .compare .said { font-size: 46px; }
+    .content-header .sub, .stmt-sub { font-size: 38px; }
+    .foot { font-size: 34px; }
+  </style>
+</head>
+
+<body data-deck-key="day1-recap" data-theme="paper">
+  <div class="deck-progress" id="deckProgress" aria-hidden="true"></div>
+
+  <div class="deck-viewport">
+    <main class="deck-stage" id="deckStage" aria-live="polite">
+      <section class="slide active visible" aria-label="Slide 1 of 30">
+        <div class="slide-inner title-layout">
+          <div class="brand-mark reveal" aria-hidden="true"></div>
+          <div class="title-copy">
+            <p class="eyebrow reveal" data-editable>WEEK 2 · RECAP OF DAY 1</p>
+            <h1 class="reveal" data-editable>From prompting<br>to <span class="marker">briefing.</span></h1>
+            <p class="reveal" data-editable>A quick walk back through AI basics and your starter toolkit, so you can turn a vague request into a clear brief and steer what AI gives back.</p>
+          </div>
+          <div class="title-meta reveal" data-editable>Live recap · About 55 minutes</div>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="Slide 2 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>WARM-UP</span><span class="slide-number">02</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>QUICK RECALL</p><h2 data-editable>Type <span class="marker">one thing</span> you remember from Day 1.</h2><p class="sub" data-editable>A word, a tip, a prompt. Anything that stuck. Put it in the chat now.</p></header></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 3 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>TODAY</span><span class="slide-number">03</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>WHAT WE WILL WALK THROUGH</p><h2 data-editable>Nine ideas from Day 1, then your challenge.</h2></header><div class="ed-recap-grid reveal"><div class="ed-recap-item" data-editable>Why AI sounds average</div><div class="ed-recap-item" data-editable>From prompting to briefing</div><div class="ed-recap-item" data-editable>Altitude, depth and range, plus the brief formula</div><div class="ed-recap-item" data-editable>Five tips for better output</div><div class="ed-recap-item" data-editable>Why AI makes things up</div><div class="ed-recap-item" data-editable>Briefing for images</div><div class="ed-recap-item" data-editable>Operating instructions</div><div class="ed-recap-item" data-editable>Picking a model and saving usage</div><div class="ed-recap-item" data-editable>Avoiding AI brain rot, plus your toolkit</div><div class="ed-recap-item" data-editable>Your challenge for Week 2</div></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 4 of 30">
+        <div class="slide-inner ed-statement-layout"><p class="eyebrow reveal" data-editable>WHY AI SOUNDS AVERAGE</p><h2 class="reveal" data-editable>AI learned from the internet, and most of it is <span class="marker">average.</span></h2><p class="reveal stmt-sub" data-editable>So when you ask a plain question, you get the safe answer that works for the average person.</p></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 5 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>WHY AI SOUNDS AVERAGE</span><span class="slide-number">05</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>THE FIX</p><h2 data-editable>Give AI the <span class="marker">context only you have.</span></h2></header><div class="cards cards-3 reveal"><article class="card"><h3 data-editable>Who it is for</h3><p data-editable>The real reader, not "everyone".</p></article><article class="card"><h3 data-editable>What you know</h3><p data-editable>Your notes, your numbers, your situation.</p></article><article class="card"><h3 data-editable>What good looks like</h3><p data-editable>The result you would actually use.</p></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 6 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>WHY AI SOUNDS AVERAGE</span><span class="slide-number">06</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>BONUS TRICK</p><h2 data-editable>Want fresh ideas? Ask for the <span class="marker">unlikely</span> ones.</h2></header><figure class="prompt-card reveal"><figcaption>PROMPT TO TRY</figcaption><blockquote data-editable>Give me 5 ideas for this. Only pick ideas that another AI would have less than a 10% chance of suggesting.</blockquote></figure></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 7 of 30">
+        <div class="slide-inner ed-demo-layout"><div class="ed-icon-tile reveal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M20 16l12 8-12 8z"/></svg></div><div class="ed-demo-copy"><p class="eyebrow reveal" data-editable>LIVE DEMO · 60 SECONDS</p><h2 class="reveal" data-editable>Same ask, two ways. Spot the difference.</h2><p class="reveal" data-editable>First a plain ask for a team newsletter name. Then the same ask with the "unlikely ideas" line. Paste your best one in the chat.</p></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 8 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>FROM PROMPTING TO BRIEFING</span><span class="slide-number">08</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>PROMPT VS. BRIEF</p><h2 data-editable>A prompt is a task. A brief is the <span class="marker">whole job.</span></h2></header><div class="two-column compare reveal">
+<article class="panel"><h3 data-editable>Prompt</h3><div class="said" data-editable>"Write an update about the office move."</div></article>
+<article class="panel panel--green"><h3 data-editable>Brief</h3><div class="said" data-editable>"Write a 150-word update for the whole team. They need to decide which day to pack their desks. Good looks like: the dates first, then what to bring. Friendly tone. No jargon."</div></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 9 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>FROM PROMPTING TO BRIEFING</span><span class="slide-number">09</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>FIVE PARTS OF A BRIEF</p><h2 data-editable>Before you hit send, answer these five.</h2></header><div class="cards cards-5 reveal"><article class="card"><span class="num">01</span><h3 data-editable>Goal</h3><p data-editable>What are we trying to solve?</p></article><article class="card"><span class="num">02</span><h3 data-editable>Reader</h3><p data-editable>Who will read the result?</p></article><article class="card"><span class="num">03</span><h3 data-editable>Decision</h3><p data-editable>What will they decide after reading?</p></article><article class="card"><span class="num">04</span><h3 data-editable>Good looks like</h3><p data-editable>What makes it good enough?</p></article><article class="card"><span class="num">05</span><h3 data-editable>Constraints</h3><p data-editable>Length, tone, format, what to avoid.</p></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 10 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>FROM PROMPTING TO BRIEFING</span><span class="slide-number">10</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>NOT SURE WHAT TO ADD?</p><h2 data-editable>Let AI show you <span class="marker">what it guessed.</span></h2><p class="sub" data-editable>Send your prompt, then send this. Its answer tells you what to put in your brief.</p></header><figure class="prompt-card reveal"><figcaption>PROMPT TO TRY</figcaption><blockquote data-editable>List every assumption you made about who reads this, why they need it, and what good looks like.</blockquote></figure></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 11 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>ALTITUDE · DEPTH · RANGE</span><span class="slide-number">11</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>THREE WAYS TO LIFT A BRIEF</p><h2 data-editable>Make the output something you can <span class="marker">act on.</span></h2></header><div class="cards cards-3 reveal"><article class="card"><span class="num">01</span><h3 data-editable>Altitude</h3><p data-editable>What should the reader decide after reading this?</p></article><article class="card"><span class="num">02</span><h3 data-editable>Depth</h3><p data-editable>Can you explain the work as if you did it yourself? Ask AI to show its working.</p></article><article class="card"><span class="num">03</span><h3 data-editable>Range</h3><p data-editable>Look at the same problem from 2 or 3 points of view.</p></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 12 of 30">
+        <div class="slide-inner ed-statement-layout"><p class="eyebrow reveal" data-editable>THE KEY HABIT</p><h2 class="reveal" data-editable>AI can lay out many options. <span class="marker">You</span> make the call.</h2></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 13 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>THE BRIEF FORMULA</span><span class="slide-number">13</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>FILL IN THE BLANKS</p><h2 data-editable>One formula for almost any task.</h2></header><div class="formula reveal" data-editable>
+<p>I need <b>[what]</b> for <b>[who]</b>.</p>
+<p>They will use it to decide <b>[what]</b> by <b>[when]</b>.</p>
+<p>Good looks like <b>[2 or 3 points]</b>.</p>
+<p>Use only <b>[these notes or sources]</b>.</p>
+<p>Look at it through <b>[2 or 3 lenses]</b>.</p>
+<p>Show your working, and tell me where you are not sure.</p>
+</div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 14 of 30">
+        <div class="slide-inner ed-demo-layout"><div class="ed-icon-tile reveal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 42 15 24 24 6 15z"/><path d="M6 24l18 9 18-9M6 33l18 9 18-9"/></svg></div><div class="ed-demo-copy"><p class="eyebrow reveal" data-editable>LIVE DEMO · BUILD IT UP</p><h2 class="reveal" data-editable>One weak request, four upgrades.</h2><p class="reveal" data-editable>Start: "Summarise the feedback from our last workshop." Then add the decision, then the working, then two points of view. Watch the answer change each time.</p></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 15 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>THE BRIEF FORMULA</span><span class="slide-number">15</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>SHORTCUT</p><h2 data-editable>Don't write the brief alone. Let AI <span class="marker">interview you.</span></h2></header><figure class="prompt-card reveal"><figcaption>PROMPT TO TRY</figcaption><blockquote data-editable>Here is a brief formula I want to use. I am not technical. Ask me simple questions, one at a time, and use my answers to write the brief for me.</blockquote></figure></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 16 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>BETTER OUTPUT</span><span class="slide-number">16</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>FIVE TIPS</p><h2 data-editable>When the first answer is not right, try these.</h2></header><div class="cards cards-5 reveal"><article class="card"><span class="num">01</span><h3 data-editable>Say what you like</h3><p data-editable>And why. Point to an example you liked.</p></article><article class="card"><span class="num">02</span><h3 data-editable>Ask for versions</h3><p data-editable>See 2 or 3 options and their trade-offs.</p></article><article class="card"><span class="num">03</span><h3 data-editable>Be pointed</h3><p data-editable>Exact changes, not "make it better".</p></article><article class="card"><span class="num">04</span><h3 data-editable>Stick to the notes</h3><p data-editable>"If it is not in my notes, say so."</p></article><article class="card"><span class="num">05</span><h3 data-editable>Check it</h3><p data-editable>Compare it with your "good looks like".</p></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 17 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>BETTER OUTPUT</span><span class="slide-number">17</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>TIP 3, UP CLOSE</p><h2 data-editable>Which feedback gets a better fix?</h2></header><div class="two-column compare reveal">
+<article class="panel"><h3 data-editable>Vague</h3><div class="said" data-editable>"This is too long. Make it shorter."</div></article>
+<article class="panel panel--green"><h3 data-editable>Pointed</h3><div class="said" data-editable>"Use dates, not weeks. Keep this in the timeline paragraph. Change nothing else."</div></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 18 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>WHY AI MAKES THINGS UP</span><span class="slide-number">18</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>THE HALF-KNOWN FACE</p><h2 data-editable>AI makes things up most when it <span class="marker">half-knows</span> something.</h2><p class="sub" data-editable>Like meeting someone whose face you vaguely remember. You don't say "I don't know you". You play along.</p></header><figure class="prompt-card reveal"><figcaption>THE FIX</figcaption><blockquote data-editable>Use only my notes. If something is not in the notes, write "not in notes" instead of guessing.</blockquote></figure></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 19 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>BRIEFING FOR IMAGES</span><span class="slide-number">19</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>SAME IDEA, NEW OUTPUT</p><h2 data-editable>An image needs a brief too.</h2></header><div class="cards cards-4 reveal"><article class="card"><h3 data-editable>Big picture</h3><p data-editable>What is it, and what is it for?</p></article><article class="card"><h3 data-editable>Scene</h3><p data-editable>Who or what is there, where, and why?</p></article><article class="card"><h3 data-editable>Format and mood</h3><p data-editable>Shape, style, and the feeling you want.</p></article><article class="card"><h3 data-editable>Text and colours</h3><p data-editable>Any words on it? Colours to use or avoid?</p></article></div><p class="foot reveal" data-editable>Shortcut: paste this list into AI and ask it to interview you, then write the image brief.</p></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 20 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>OPERATING INSTRUCTIONS</span><span class="slide-number">20</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>SET IT ONCE</p><h2 data-editable>Stop repeating yourself in <span class="marker">every chat.</span></h2><p class="sub" data-editable>Operating instructions are standing notes AI reads before every answer.</p></header><div class="cards cards-4 reveal"><article class="card"><h3 data-editable>Who you are</h3><p data-editable>Your role, your work, your goals.</p></article><article class="card"><h3 data-editable>How you work</h3><p data-editable>What you use AI for most.</p></article><article class="card"><h3 data-editable>How to answer</h3><p data-editable>Format, length, tone.</p></article><article class="card"><h3 data-editable>Push back</h3><p data-editable>Tell it to disagree with you when you are wrong.</p></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 21 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>OPERATING INSTRUCTIONS</span><span class="slide-number">21</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>WHY THE PUSH-BACK LINE MATTERS</p><h2 data-editable>AI tends to <span class="marker">agree with you</span>, even when you are wrong.</h2></header><figure class="prompt-card reveal"><figcaption>A LINE TO ADD</figcaption><blockquote data-editable>If I am wrong, tell me plainly. When I ask for a decision, give me your recommendation, how confident you are, how it could fail, and the strongest case against it.</blockquote></figure></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 22 of 30">
+        <div class="slide-inner ed-statement-layout"><p class="eyebrow reveal" data-editable>HOW TO SET THEM UP</p><h2 class="reveal" data-editable>Let AI interview you. Then answer <span class="marker">honestly.</span></h2><p class="reveal stmt-sub" data-editable>Paste the result into the instructions or personalisation area of your AI app.</p></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 23 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>PICKING A MODEL</span><span class="slide-number">23</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>MATCH THE MODEL TO THE TASK</p><h2 data-editable>Light model for light work. <span class="marker">Heavy model</span> for deep thinking.</h2></header><div class="two-column compare reveal">
+<article class="panel"><h3 data-editable>Light model</h3><div class="said" data-editable>Summarising, reading an article, simple comparisons. Quick, and uses less of your limit.</div></article>
+<article class="panel panel--green"><h3 data-editable>Heavy model</h3><div class="said" data-editable>Planning, analysis, decisions, long writing. Slower, and uses your limit faster.</div></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 24 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>SAVING YOUR USAGE</span><span class="slide-number">24</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>THREE HABITS</p><h2 data-editable>Make your limit last longer.</h2></header><div class="cards cards-3 reveal"><article class="card"><span class="num">01</span><h3 data-editable>Right-size the model</h3><p data-editable>Don't use a heavy model for a light task.</p></article><article class="card"><span class="num">02</span><h3 data-editable>Start early</h3><p data-editable>Usage resets in time windows. An early start can give you an extra reset.</p></article><article class="card"><span class="num">03</span><h3 data-editable>Text, not PDF</h3><p data-editable>Convert a PDF to text before you upload it. It uses less of your limit.</p></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 25 of 30">
+        <div class="slide-inner ed-statement-layout"><p class="eyebrow reveal" data-editable>AVOIDING AI BRAIN ROT</p><h2 class="reveal" data-editable>Your output gets better while your <span class="marker">own skills</span> get worse.</h2><p class="reveal stmt-sub" data-editable>People with real skill get more out of AI. When AI gets stuck, they steer it back. Keep building yours.</p></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 26 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>AVOIDING AI BRAIN ROT</span><span class="slide-number">26</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>A TUTOR, NOT AN ANSWER MACHINE</p><h2 data-editable>Use AI to make you think, not to think for you.</h2></header><figure class="prompt-card reveal"><figcaption>PROMPT TO TRY</figcaption><blockquote data-editable>Be my tutor. Don't give me the answer. Give me hints and ask me questions so I work it out myself.</blockquote></figure></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 27 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>YOUR STARTER TOOLKIT</span><span class="slide-number">27</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>FOUR JOBS, FOUR TOOLS</p><h2 data-editable>Pick tools by the job they do.</h2></header><div class="cards cards-4 reveal"><article class="card toolcard"><div class="ed-icon-tile small reveal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="6" width="12" height="22" rx="6"/><path d="M11 24a13 13 0 0 0 26 0M24 37v6"/></svg></div><h3 data-editable>Brief faster</h3><p data-editable>Voice typing. You speak faster than you type.</p><p class="eg" data-editable>e.g. Wispr Flow</p></article><article class="card toolcard"><div class="ed-icon-tile small reveal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h14a4 4 0 0 1 4 4v26a4 4 0 0 0-4-4H8zM40 10H28a4 4 0 0 0-4 4"/><path d="M40 10v26H28a4 4 0 0 0-4 4"/></svg></div><h3 data-editable>Learn</h3><p data-editable>A notebook tool set up as your tutor, over the session notes.</p><p class="eg" data-editable>e.g. NotebookLM</p></article><article class="card toolcard"><div class="ed-icon-tile small reveal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/></svg></div><h3 data-editable>Find tools</h3><p data-editable>A directory to search AI tools by task.</p><p class="eg" data-editable>e.g. There's An AI For That</p></article><article class="card toolcard"><div class="ed-icon-tile small reveal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M19 19a5 5 0 1 1 7 5c-1.5.8-2 2-2 4M24 34v.5"/></svg></div><h3 data-editable>Get unstuck</h3><p data-editable>An AI search assistant. Paste a screenshot of the error.</p><p class="eg" data-editable>e.g. Perplexity</p></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 28 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>WRAP-UP</span><span class="slide-number">28</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>THREE THINGS TO KEEP</p><h2 data-editable>If you remember nothing else.</h2></header><div class="cards cards-3 reveal"><article class="card"><span class="num">01</span><h3 data-editable>Brief, don't prompt</h3><p data-editable>Goal, reader, decision, good looks like, constraints.</p></article><article class="card"><span class="num">02</span><h3 data-editable>Steer and check</h3><p data-editable>Pointed feedback. Notes only. Check against good.</p></article><article class="card"><span class="num">03</span><h3 data-editable>Stay sharp</h3><p data-editable>Use AI to think harder, not less.</p></article></div></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 29 of 30">
+        <div class="slide-inner content-layout"><div class="slide-kicker reveal"><span>YOUR CHALLENGE</span><span class="slide-number">29</span></div><header class="content-header reveal"><p class="eyebrow" data-editable>BEFORE THE BUILD</p><h2 data-editable>Write <span class="marker">one real brief</span> from your own work.</h2><p class="sub" data-editable>Use the brief formula. Run it. Then give one piece of pointed feedback and compare the two answers.</p></header></div>
+      </section>
+
+      <section class="slide" aria-label="Slide 30 of 30">
+        <div class="slide-inner closing-layout">
+          <div class="brand-mark reveal" aria-hidden="true"></div>
+          <p class="eyebrow reveal" data-editable>NEXT</p>
+          <h2 class="reveal" data-editable>Now let's <span class="marker">build</span> with it.</h2>
+          <p class="reveal stmt-sub" data-editable>Week 2 is where every brief you write turns into real work.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="deck-controls" aria-label="Presentation controls">
+    <button id="previousSlide" type="button" aria-label="Previous slide">←</button>
+    <span class="page-indicator" id="pageIndicator">1 / 30</span>
+    <button id="nextSlide" type="button" aria-label="Next slide">→</button>
+  </div>
+
+  <div class="edit-hotzone" id="editHotzone" title="Edit mode (E)"></div>
+  <button class="edit-toggle" id="editToggle" type="button" aria-label="Toggle edit mode">✎</button>
+
+  <script>
+    /* =========================================================
+       FIXED-STAGE PRESENTATION CONTROLLER
+       ========================================================= */
+    class LessonDeck {
+      constructor() {
+        this.stage = document.getElementById("deckStage");
+        this.slides = Array.from(document.querySelectorAll(".slide"));
+        this.pageIndicator = document.getElementById("pageIndicator");
+        this.progress = document.getElementById("deckProgress");
+        this.current = this.readInitialSlide();
+        this.touchStartX = null;
+        this.wheelLocked = false;
+
+        this.scaleStage();
+        this.bindNavigation();
+        this.show(this.current, false);
+        window.addEventListener("resize", () => this.scaleStage());
+      }
+
+      readInitialSlide() {
+        const hashIndex = Number.parseInt(window.location.hash.replace("#slide-", ""), 10) - 1;
+        return Number.isInteger(hashIndex) && hashIndex >= 0 ? Math.min(hashIndex, this.slides.length - 1) : 0;
+      }
+
+      scaleStage() {
+        const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        const x = (window.innerWidth - 1920 * factor) / 2;
+        const y = (window.innerHeight - 1080 * factor) / 2;
+        this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+      }
+
+      show(index, updateHash = true) {
+        this.current = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((slide, slideIndex) => {
+          const isCurrent = slideIndex === this.current;
+          slide.classList.toggle("active", isCurrent);
+          slide.classList.toggle("visible", isCurrent);
+          slide.setAttribute("aria-hidden", String(!isCurrent));
+        });
+
+        this.pageIndicator.textContent = `${this.current + 1} / ${this.slides.length}`;
+        this.progress.style.width = `${((this.current + 1) / this.slides.length) * 100}%`;
+        if (updateHash) history.replaceState(null, "", `#slide-${this.current + 1}`);
+      }
+
+      previous() { this.show(this.current - 1); }
+      next() { this.show(this.current + 1); }
+
+      bindNavigation() {
+        document.getElementById("previousSlide").addEventListener("click", () => this.previous());
+        document.getElementById("nextSlide").addEventListener("click", () => this.next());
+
+        document.addEventListener("keydown", (event) => {
+          if (event.target.closest("[contenteditable='true']")) return;
+
+          if (["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key)) {
+            event.preventDefault();
+            this.previous();
+          }
+
+          if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(event.key)) {
+            event.preventDefault();
+            this.next();
+          }
+
+          if (event.key === "Home") this.show(0);
+          if (event.key === "End") this.show(this.slides.length - 1);
+          if (event.key.toLowerCase() === "f") this.toggleFullscreen();
+        });
+
+        document.addEventListener("wheel", (event) => {
+          if (this.wheelLocked || Math.abs(event.deltaY) < 24) return;
+          this.wheelLocked = true;
+          event.deltaY > 0 ? this.next() : this.previous();
+          window.setTimeout(() => { this.wheelLocked = false; }, 650);
+        }, { passive: true });
+
+        document.addEventListener("touchstart", (event) => {
+          this.touchStartX = event.changedTouches[0].clientX;
+        }, { passive: true });
+
+        document.addEventListener("touchend", (event) => {
+          if (this.touchStartX === null) return;
+          const distance = event.changedTouches[0].clientX - this.touchStartX;
+          if (Math.abs(distance) > 48) distance < 0 ? this.next() : this.previous();
+          this.touchStartX = null;
+        }, { passive: true });
+      }
+
+      async toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen?.();
+        } else {
+          await document.exitFullscreen?.();
+        }
+      }
+    }
+
+    /* =========================================================
+       LIGHTWEIGHT INLINE EDITOR
+       ========================================================= */
+    class DeckEditor {
+      constructor() {
+        this.isActive = false;
+        this.editables = Array.from(document.querySelectorAll("[data-editable]"));
+        this.storageKey = `${document.body.dataset.deckKey || "lesson-deck"}:edits`;
+        this.restore();
+        this.editables.forEach((element) => element.addEventListener("input", () => this.save()));
+        this.bindToggle();
+      }
+
+      bindToggle() {
+        const hotzone = document.getElementById("editHotzone");
+        const toggle = document.getElementById("editToggle");
+        let hideTimeout = null;
+
+        const showToggle = () => {
+          window.clearTimeout(hideTimeout);
+          toggle.classList.add("show");
+        };
+
+        const scheduleHide = () => {
+          hideTimeout = window.setTimeout(() => {
+            if (!this.isActive) toggle.classList.remove("show");
+          }, 400);
+        };
+
+        hotzone.addEventListener("mouseenter", showToggle);
+        hotzone.addEventListener("mouseleave", scheduleHide);
+        toggle.addEventListener("mouseenter", showToggle);
+        toggle.addEventListener("mouseleave", scheduleHide);
+        hotzone.addEventListener("click", () => this.toggle(toggle));
+        toggle.addEventListener("click", () => this.toggle(toggle));
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key.toLowerCase() === "e" && !event.target.closest("[contenteditable='true']")) {
+            this.toggle(toggle);
+          }
+        });
+      }
+
+      toggle(button) {
+        this.isActive = !this.isActive;
+        document.body.classList.toggle("editing", this.isActive);
+        button.classList.toggle("active", this.isActive);
+        button.classList.toggle("show", this.isActive);
+
+        this.editables.forEach((element) => {
+          element.contentEditable = String(this.isActive);
+        });
+
+        if (!this.isActive) this.save();
+      }
+
+      save() {
+        const edits = this.editables.map((element) => element.innerHTML);
+        localStorage.setItem(this.storageKey, JSON.stringify(edits));
+      }
+
+      restore() {
+        try {
+          const edits = JSON.parse(localStorage.getItem(this.storageKey));
+          if (!Array.isArray(edits)) return;
+          this.editables.forEach((element, index) => {
+            if (typeof edits[index] === "string") element.innerHTML = edits[index];
+          });
+        } catch (error) {
+          console.warn("Could not restore saved slide edits.", error);
+        }
+      }
+    }
+
+    const deck = new LessonDeck();
+    const editor = new DeckEditor();
+    window.lessonDeck = deck;
+    window.lessonDeckEditor = editor;
+  </script>
+</body>
+</html>

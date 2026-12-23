@@ -16,4 +16,4 @@ The field guide and templates are original reference materials, not official cou
 
 ## Private course archive
 
-Browse the [course archive](archive/README.md), including the [Day 8 *Personalise Claude* workbook](archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf). Use the [portable personalization kit](templates/ai-personalization.md) to apply the approach in ChatGPT, Claude, or another assistant. Keep the course files in this private repo.
+Browse the [course archive](archive/README.md) (Days 1–10: Week 1 plus Build Sprint Days 1–3, and standalone [playbooks & skills](archive/playbooks/)), including the [Day 8 *Personalise Claude* workbook](archive/day-1/Day-1%20Activity%20Workbook%20-%20Personalise%20Claude%20with%20Screenshots.docx.pdf). Use the [portable personalization kit](templates/ai-personalization.md) to apply the approach in ChatGPT, Claude, or another assistant. Keep the course files in this private repo.
