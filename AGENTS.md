@@ -6,14 +6,14 @@ This private repository contains original guides for designing, prompting, and e
 
 - [docs/AGENTS.md](docs/AGENTS.md): enterprise playbooks, task catalog, personalization walkthrough, and provenance.
 - [templates/AGENTS.md](templates/AGENTS.md): reusable standalone templates with explicit placeholders.
-- [archive/AGENTS.md](archive/AGENTS.md): private Outskill course archive (Days 1–10, Build Sprint Days 1–3, NotebookLM exports, and standalone playbooks).
+- [archive/AGENTS.md](archive/AGENTS.md): private Outskill course archive (Basecamp, Day 0–12 / Build Sprint Days 1–5, Hackathon, AI Vault, searchable Markdown transcripts, NotebookLM exports, and standalone playbooks).
 
 ## Find the right context
 
 - Designing a pilot, deciding whether it needs an agent, or adding controls: read [docs/AGENTS.md](docs/AGENTS.md), then [docs/pilot.md](docs/pilot.md).
 - Picking an activity: start with the [task catalog](docs/tasks.md). The first activity is [personalize your AI system](docs/personalize.md).
 - Writing a reusable prompt or defining acceptance criteria: read [templates/AGENTS.md](templates/AGENTS.md), then open only the relevant template.
-- Finding original course material (Days 1–10, Build Sprint, or playbooks): read [archive/AGENTS.md](archive/AGENTS.md) before opening the relevant source.
+- Finding original course material (Basecamp, Days 0–12, Build Sprint, Hackathon, AI Vault, transcripts, or playbooks): read [archive/AGENTS.md](archive/AGENTS.md) before opening the relevant source.
 - Checking provenance or sharing permissions: read [docs/sources.md](docs/sources.md).
 
 ## Apply it at work
