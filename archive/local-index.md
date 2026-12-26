@@ -1,6 +1,9 @@
 # AI Orchestrator
 
-Local archive of the [Outskill AI Orchestrator Bootcamp](https://platform.outskill.com/c/resources-and-recordings-b485e9) (Cohort 2, EST) — **Basecamp, Day 0 Kick-off, Days 1–7, Build Sprint Days 1–5 (Days 8–12), 48-Hour Hackathon, AI Vault, and 19 searchable Markdown transcripts**. The [AI Orchestrator NotebookLM notebook](https://notebook.google.com/notebook/c71f2e65-45a5-4777-b819-9a52160182f4) is a separate source for the earlier studio outputs and notes below.
+Local archive of the [Outskill AI Orchestrator Bootcamp](https://platform.outskill.com/c/resources-and-recordings-b485e9) (Cohort 2, EST) — **Basecamp, Day 0 Kick-off, Days 1–7, Build Sprint Days 1–5 (Days 8–12), 48-Hour Hackathon, AI Vault, and 19 searchable Markdown transcripts**.
+
+- **Final NotebookLM Library:** [AI Orchestrator — Final Complete Library](https://notebook.google.com/notebook/4adabbb1-b6a4-488a-b2de-e5e4c1b3f72b) (26 curated sources covering the full program, transcripts, Hackathon, Basecamp, AI Vault, and playbooks).
+- **Earlier NotebookLM notebook:** [AI Orchestrator (Week 1 studio outputs)](https://notebook.google.com/notebook/c71f2e65-45a5-4777-b819-9a52160182f4).
 
 ## Start here for querying
 
