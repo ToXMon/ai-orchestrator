@@ -55,3 +55,13 @@ PDF editing or annotation, cloud sync, accounts, export to anything besides the 
 ## Design taste
 
 No AI slop. Feels like a native utility Apple would ship for a grandparent: plain white/paper background, one accent color, real iOS/Android platform conventions, no gradients, no dashboard chrome. Every screen answers "what do I tap?" in one glance.
+
+## Localization and sharing (added Dec 29, from Tolu)
+
+The user reads European Portuguese. The app ships native in European Portuguese (pt-PT), following the same pattern as the AfterHours build: every string lives in one localization file written natively in pt-PT, never pt-BR vocabulary (use "partilhar", "ecrã", "ecrã inicial"; never "compartilhar", "tela"). First testers read the copy before ship.
+
+Dead-simple controls, hardened: no settings screen, no menus, no hidden gestures. One accent color, one primary action per screen, every button at least 64pt with a label.
+
+Sharing is a first-class path, not an afterthought: next to COPIAR in the grab tray sits an equally large "Partilhar" button that opens the native share sheet (Mensagens, WhatsApp, Mail), so grab-to-sent is two taps total. The share-sheet inbound target ("Abrir no SNIPT") stays.
+
+Core pt-PT strings to seed the localization file: Início, Abrir PDF, Recentes, Visualizador, Toque, Caixa, Copiar, Partilhar, Limpar, Histórico, Mensagens.
