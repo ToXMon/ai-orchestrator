@@ -46,7 +46,9 @@ cell phone, a rotating on-call staff member, or a $1.79/min answering service.
 React Native / Expo (SDK 52+), TypeScript, AsyncStorage/SQLite for local data,
 one LLM API call for triage (OpenAI-compatible endpoint; AkashML or OpenRouter
 free tier). No backend server in v1. Camera via expo-image-picker, share via
-React Native Share API, push via expo-notifications (Expo push service, free).
+React Native Share API, push via expo-notifications (Expo push service, free). Localization: expo-localization (device
+locale) + i18n-js (offline string bundles), pt-PT ships in v1 (see i18n
+section).
 Build target for this trial: iOS first (Cursor + Xcode toolchain: iOS simulator
 and local device run), Android emulator right behind it from the same Expo code.
 
@@ -66,6 +68,46 @@ and local device run), Android emulator right behind it from the same Expo code.
 9. With the app closed or backgrounded, a completed triage arrives as a
    lock-screen notification carrying the verdict and the one-line reasoning;
    tapping it opens that triage card.
+10. Switch the device language to Portuguese (pt-PT): every screen renders in
+    European Portuguese from the string bundles, a report triages with verdict
+    EMERGÊNCIA plus the one-line reasoning in Portuguese, the dispatch note is
+    Portuguese, and the lock-screen push arrives in Portuguese; English stays
+    the fallback for anything untranslated (build must not crash on a
+    missing key).
+
+## i18n: European Portuguese (pt-PT) ships in v1
+Why: Tolu's in-laws (European Portuguese speakers) are the warmest first
+clients. They get free founding accounts, so the app must be native in their
+language, not machine-translated marketing talk. Locale: pt-PT (European
+Portuguese), never pt-BR copy; any pt-* device locale resolves to pt-PT,
+English is the fallback.
+
+- Libraries: expo-localization for device locale detection + i18n-js for
+  string lookup. TypeScript string keys. Rule for the build: NO hardcoded UI
+  strings anywhere, from the first component on - extract strings as you
+  write them; retrofitting extraction later is the expensive version. This
+  adds ~30-45 min to the same-day build if done from component one.
+- Locales live in i18n/locales/en.json and i18n/locales/pt-PT.json, bundled
+  offline in the JS bundle so strings are available with the app closed
+  (push bodies localize at schedule time).
+- The LLM triage call must speak the app's locale: the triage prompt carries
+  the active locale and requires the verdict label, the one-line reasoning
+  and the vendor-ready dispatch note in that language (labels: EMERGÊNCIA /
+  URGENTE / PODE ESPERAR). Store the language each report was triaged in so
+  history renders it faithfully later.
+- Dates, times, numbers via the active locale (Intl + i18n-js interpolation).
+- Acceptance test: device in Portuguese, run the burst-pipe scenario end to
+  end (form, photos, verdict EMERGÊNCIA, Portuguese dispatch note,
+  Portuguese lock-screen push, share sheet intact).
+- Seed glossary for the domain strings (Cursor translates the rest as it
+  extracts; final copy gets reviewed by the in-laws before launch):
+  landlord -> senhorio; property manager -> gestor de propriedade; tenant ->
+  arrendatário; property -> propriedade; apartment unit -> fração; vendor ->
+  fornecedor; maintenance -> manutenção; report -> ocorrência; water leak ->
+  fuga de água; after-hours -> fora de horas; quiet hours -> período de
+  silêncio; dispatch note -> nota de despacho; vendor roster -> lista de
+  fornecedores; resolved -> resolvido; emergency -> emergência; urgent ->
+  urgente; deferrable -> pode esperar.
 
 ## UGC / media hook
 The 2am demo: tenant's burst-pipe photo arrives, the phone buzzes on the lock
@@ -96,7 +138,10 @@ traction shows up in social analytics, then paid Apple/Google accounts.
    from an owner, then r/PropertyManagement + r/Landlord comment threads in
    their own words, then local landlord associations (NJPOA chapters) and
    BiggerPockets. The call-center per-minute receipt is the price anchor in
-   every outreach message.
+   every outreach message. One exception Tolu set: his in-laws (European Portuguese
+   speakers) get free founding accounts from day one as the launch cohort,
+   the pt-PT copy reviewers, and the first testimonial source; everyone
+   else pays from day one.
 4. PRODUCTIZE on evidence: when ~10 paying landlords use it weekly, add the
    tenant web-intake form (v1.5), then paid Apple/Google store accounts and a
    self-serve signup. Until then every upgrade is a build-in-public episode.
