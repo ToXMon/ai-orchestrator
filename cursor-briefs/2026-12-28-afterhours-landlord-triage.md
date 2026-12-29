@@ -20,7 +20,10 @@ cell phone, a rotating on-call staff member, or a $1.79/min answering service.
 
 ## MVP scope (one Cursor shot)
 - Onboarding: add properties (address, unit count), vendor list (name, trade,
-  phone, after-hours yes/no), quiet-hours window (e.g. 9pm-7am).
+  phone, after-hours yes/no), quiet-hours window (e.g. 9pm-7am). First
+  onboarding step: the language picker (English / Português (Portugal)),
+  pre-selected from the device locale; the chosen language is stored and
+  wins over the device locale from then on.
 - Intake (PM-side, v1): new report form: property picker, tenant contact, what
   happened (text or voice-to-text), photos/video from camera or gallery.
 - Triage (the core): one OpenAI-compatible LLM call (key in .env, e.g. AkashML)
@@ -73,7 +76,8 @@ and local device run), Android emulator right behind it from the same Expo code.
     EMERGÊNCIA plus the one-line reasoning in Portuguese, the dispatch note is
     Portuguese, and the lock-screen push arrives in Portuguese; English stays
     the fallback for anything untranslated (build must not crash on a
-    missing key).
+    missing key). The language is chosen at onboarding (defaulting to the
+    device locale), stored, switchable in Settings, and survives a restart.
 
 ## i18n: European Portuguese (pt-PT) ships in v1
 Why: Tolu's in-laws (European Portuguese speakers) are the warmest first
@@ -87,6 +91,12 @@ English is the fallback.
   strings anywhere, from the first component on - extract strings as you
   write them; retrofitting extraction later is the expensive version. This
   adds ~30-45 min to the same-day build if done from component one.
+- The language is the user's choice at download, not just the device's: the
+  first launch opens a bilingual picker (Language / Idioma: English,
+  Português (Portugal)) pre-selected from the device locale. The stored
+  choice (AsyncStorage) overrides the device locale on every later launch
+  and is switchable in Settings; the picker screen itself is rendered
+  bilingually so it works before any locale is known.
 - Locales live in i18n/locales/en.json and i18n/locales/pt-PT.json, bundled
   offline in the JS bundle so strings are available with the app closed
   (push bodies localize at schedule time).
