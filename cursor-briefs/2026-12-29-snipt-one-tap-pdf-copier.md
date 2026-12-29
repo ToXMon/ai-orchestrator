@@ -65,3 +65,13 @@ Dead-simple controls, hardened: no settings screen, no menus, no hidden gestures
 Sharing is a first-class path, not an afterthought: next to COPIAR in the grab tray sits an equally large "Partilhar" button that opens the native share sheet (Mensagens, WhatsApp, Mail), so grab-to-sent is two taps total. The share-sheet inbound target ("Abrir no SNIPT") stays.
 
 Core pt-PT strings to seed the localization file: Início, Abrir PDF, Recentes, Visualizador, Toque, Caixa, Copiar, Partilhar, Limpar, Histórico, Mensagens.
+
+## Design reference + mock (added Dec 29, ~12:30pm ET)
+
+Stitch mock (4 screens + design system, all copy already in pt-PT): https://stitch.google.com/projects/13893429219866030475
+Project name in Stitch: "SNIPT PDF Utility App". The four screens: Início (giant Abrir PDF + Recentes rows), Visualizador (truck-schedule table with Voltar, Página 1 de 3 arrows, Toque/Caixa toggle), Caixa de captura (dashed blue selection over an address row, "Texto capturado" textarea, giant COPIAR + Partilhar + Limpar), Histórico (snippet rows with Copiar texto buttons, Hoje/Ontem labels).
+
+Design tokens from the Stitch design system:
+- Colors: primary #0A4DA2, secondary #3A4B66, surface #FBFBF9, background #FBFBF9, primary-container #E6EFFC, secondary-container #EAEFF7, surface-container #ECEEF2, outline #707785, outline-variant #D0D5DF, success #136F3A, warning #9A5B00, error #B3261E, error-container #FDECEB.
+- Type: Poppins 700 (Display 34/42, Headline 24/32), Poppins 600 (Title 21/28), Lato 400 body, Red Hat Mono 500 for tabular numbers (times, truck IDs).
+- The mock's Visualizador table is representative, not the real PDF: build must render the real PDF via the PDF renderer, never a rebuilt HTML table.
