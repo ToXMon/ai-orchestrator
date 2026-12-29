@@ -82,3 +82,21 @@ forum; local landlord associations (NJ: NJPOA chapters) via direct outreach.
 Pricing: $19/mo solo landlord (up to 10 units), $49/mo small PM shop. No store
 fees in v1: distribute via Expo local build + TestFlight-free device runs until
 traction shows up in social analytics, then paid Apple/Google accounts.
+
+## Launch path: v1 -> showcase -> revenue (from Day 7 "make money with AI" + ideabrowser)
+1. BUILD v1 in one Cursor shot from this brief; run it on your phone the same
+   day (Expo local build; Android is the same codebase the next evening).
+2. SHOWCASE while building: the 2am lock-screen demo clip is the ad. Document
+   every build in Day 7's client case-study format: who it was for, what we
+   found, what we built, what changed ("call center cost $1.79/min, this app
+   triaged the same report in 9 seconds and flagged it deferrable").
+3. REVENUE from day one, no free pilots: $19/mo solo (up to 10 units), $49/mo
+   small shop, sold manually via Stripe payment link inside v1. First buyers
+   come from Day 7's ladder: your own network first, then warm intros one step
+   from an owner, then r/PropertyManagement + r/Landlord comment threads in
+   their own words, then local landlord associations (NJPOA chapters) and
+   BiggerPockets. The call-center per-minute receipt is the price anchor in
+   every outreach message.
+4. PRODUCTIZE on evidence: when ~10 paying landlords use it weekly, add the
+   tenant web-intake form (v1.5), then paid Apple/Google store accounts and a
+   self-serve signup. Until then every upgrade is a build-in-public episode.
