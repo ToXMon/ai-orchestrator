@@ -33,14 +33,20 @@ cell phone, a rotating on-call staff member, or a $1.79/min answering service.
 - Log: every report with verdict, timestamps and resolution; simple per-property
   history screen; "this month: X reports, Y emergencies caught, $0 call-center
   minutes" summary card.
-- Out of scope for v1: tenant-facing portal, push notifications/telephony,
+- Notifications (in v1): the moment a triage completes, the PM gets a push
+  notification on the lock screen, even with the app closed, with the verdict and
+  the one-line reasoning as the body (e.g. "URGENT: leak will spread overnight -
+  seal it today, vendor out by morning"). Tapping it deep-links straight to that
+  triage card. expo-notifications with Expo's free push service, push token
+  registered on first launch; no custom backend in v1.
+- Out of scope for v1: tenant-facing portal, telephony/call-answering,
   calendar sync, rent collection. (Tenant web-intake form is v1.5.)
 
 ## Stack
 React Native / Expo (SDK 52+), TypeScript, AsyncStorage/SQLite for local data,
 one LLM API call for triage (OpenAI-compatible endpoint; AkashML or OpenRouter
 free tier). No backend server in v1. Camera via expo-image-picker, share via
-React Native Share API.
+React Native Share API, push via expo-notifications (Expo push service, free).
 Build target for this trial: iOS first (Cursor + Xcode toolchain: iOS simulator
 and local device run), Android emulator right behind it from the same Expo code.
 
@@ -57,10 +63,14 @@ and local device run), Android emulator right behind it from the same Expo code.
 6. Kill the API key and the app still records the report (marked untriaged).
 7. History shows per-property counts and last 30 days of verdicts.
 8. No crash on empty states (no vendors, no properties, no reports).
+9. With the app closed or backgrounded, a completed triage arrives as a
+   lock-screen notification carrying the verdict and the one-line reasoning;
+   tapping it opens that triage card.
 
 ## UGC / media hook
-The 2am demo: tenant's burst-pipe photo arrives, verdict + vendor note in under
-10 seconds, one tap calls the plumber. That clip is the ad. Build-in-public
+The 2am demo: tenant's burst-pipe photo arrives, the phone buzzes on the lock
+screen with "EMERGENCY: burst pipe, water running" + the reasoning, one tap on
+the notification opens the card and calls the plumber. That clip is the ad. Build-in-public
 angle: "I built the $1.79/min call-center killer in one Cursor session" - the
 per-minute billing receipt vs the $19/mo app is the hook for X, r/PropertyManagement
 and landlord Facebook groups.
