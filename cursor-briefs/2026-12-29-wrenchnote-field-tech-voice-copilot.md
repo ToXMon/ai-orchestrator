@@ -67,3 +67,15 @@ Two weeks of validation (r/HVAC, r/hvacpeople, TestFlight build in a few real sh
 
 - "Airplane-mode demo" screen-recording: hold-to-talk under a running shop-vac, note appears, copy-pasted into a ServiceTitan form. One take, no edits.
 - Benchmarks post: model sizes, RAM, seconds per stage on iPhone 13 vs a cheap Android.
+
+## Evals gate (ship blocker) — added Dec 29 evening
+Framework decision (Ed Donner's curriculum: benchmark-plus-judge harness + the preregistered-discipline/FDE methods referenced in the ToXMon corpus): a golden-set eval harness in pytest, run before every merge.
+- Layer 1 ASR: WER on 30-50 real narrations recorded in real noise (shop vac, compressor, glove taps); report critical-token WER (part numbers, quantities) separately from overall WER.
+- Layer 2 structuring: field-level precision/recall vs expert-labeled goldens + hard pytest assertions: schema valid, quantities numeric, NEVER an invented part (hallucinated part number = worst failure mode).
+- Layer 3 judge: LLM-as-judge scoring dispatcher-readability, running on the same local stack (Ollama in dev / LFM2.5 on device) so evals cost $0 and stay offline.
+- Preregistered ship gates: critical-token WER < 5% on part numbers/quantities; field F1 >= 90%; zero note-loss across interruption tests (call arrives, backgrounded, battery dies); p95 < 8s note-to-review on a mid-tier device.
+- Pareto scoreboard (accuracy x latency x model size) on every change; the small model only replaces base if it wins the board; every prompt/model change re-runs the harness before merge (CI gate); a second agent audits each eval result before a change ships.
+- FDE motion: the 3 pilot shops (cousin-in-law's plumber network) run SHADOW MODE first: app suggests, tech types as usual, every transcript-to-JSON miss logged on-device, prompts tighten weekly against real failures. Two weeks of shadow data before the gates are trusted.
+
+## Money path (pointer)
+Full map lives in the Dec 29 "Wrenchnote: the path to profitability" page (wajo.ai/d/31f912d9-e53b-46ef-a8f1-1c2a5014e38d): offer $19.99/tech/mo after 14-day free trial no card; ladder v1 export/paste -> v2 deep-link write-back (Workiz, Jobber) -> v3 API write-back + shop add-on; collections Stripe via RevenueCat (budget 15% store cut); first milestone 100 shops ~= $96k/yr recurring; distribution is the bottleneck (organic + warm lead until FSM approvals).
