@@ -31,16 +31,25 @@ Already done on **dev** (verified Dec 30): `functions/tirageapi/migrations/0001_
 
 ---
 
+## Phase 0: Merge PR #4 first
+PR #3's deploy script had real problems: it passed the Infisical client secret as a command-line argument, wrote dev secrets to a temp file, let `neon link`/`neon deploy` write `DATABASE_URL` into `.env`, and printed `eas env:set` commands with invalid syntax. [PR #4](https://github.com/ToXMon/tirage-ios/pull/4) fixes all of that. Check its CI is green, have Tolu merge it, and use only the PR #4 version of `scripts/deploy-dev.sh`. Also from PR #4:
+- `INFISICAL_KEYCHAIN_ACCOUNT` is gone; there is now one optional account variable per Keychain item (see `docs/live-mode.md`).
+- `eas env:set` uses `--name` and `--value`.
+- Native Google sign-in does NOT work with Neon's shared Google credentials (the ID token is ignored). It needs Tolu's own Google web client in Neon Auth plus an iOS client ID at build time, so Phase 1 testing uses email/password only.
+- The browser bounce-page fallback is coded but no bounce page is hosted yet.
+- In a local `.env`, set `EXPO_PUBLIC_DEMO_MODE=` (empty), because `.env.example` forces demo mode.
+- The script has only been tested against stub CLIs, never real Neon/Infisical accounts, so expect to debug the first real run.
+
 ## Phase 1: Dev backend live (tonight)
-1. `git pull` on `main`. `npm ci`. Run the app tests and `functions/tirageapi` tests; all must pass.
+1. `git pull` on `main` (with PR #4 merged). `npm ci`. Run the app tests and `functions/tirageapi` tests; all must pass.
 2. Check tools: `infisical --version`, `neon --version` (install `neonctl` if missing), `eas --version`.
-3. Check the Keychain item names the script expects (`tirage-agents-infisical-client-id`, `tirage-agents-infisical-client-secret`, account `tirage-agents`) with `security find-generic-password -s <name> -a tirage-agents` **without** `-w`. If Tolu's items use other names, export the override variables from `docs/live-mode.md` instead of renaming anything.
+3. Check the Keychain item names the script expects (see `docs/live-mode.md` after PR #4) with `security find-generic-password -s <name>` **without** `-w`. If Tolu's items use other names, export the override variables from the doc instead of renaming anything.
 4. Run `./scripts/deploy-dev.sh`. If it asks for `neon login` / `neon link`, have Tolu do that (link to project `square-mud-24448087`, branch dev) and rerun.
 5. `curl <function-url>/health` → every `configured.*` must be `true`. If `surplus`/`venice` is false, the Infisical injection failed; fix the script, don't hand-paste keys.
 6. `eas init` if `app.json` still says `replace-after-eas-init`, then set dev env:
    - `EXPO_PUBLIC_TIRAGE_API_URL=<function-url>/`
    - `EXPO_PUBLIC_NEON_AUTH_URL=<dev Auth URL>`
-   - `EXPO_PUBLIC_DEMO_MODE=0`
+   - `EXPO_PUBLIC_DEMO_MODE` empty/off (follow the exact command the script prints; it uses `eas env:set --name … --value …`)
 7. Build a dev client (`eas build --profile development --platform ios`, after `eas device:create` for Tolu's iPhone) or `npx expo run:ios --device`.
 8. **Live smoke test on the physical iPhone** with email/password sign-in: sign up → create room → capture 1–4 photos → confirm upload → one recolor render → critic → judge → flag → sign out/in, data still there. Then a second account must NOT see the first account's room (RLS check). Record cost per render from the ledger.
 9. Device checks never done before: Vision/Core ML masks on real rooms (watch ceilings/radiators counted as wall, carpet read as rug), the SSIM shell gate blocks bad edits, whisper tiny.en hold-to-talk download (~75 MB) and transcription, memory/heat on a long session.
