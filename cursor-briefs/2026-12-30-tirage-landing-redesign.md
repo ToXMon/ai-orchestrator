@@ -15,8 +15,8 @@ current app (/demo, /pipeline, /pro, waitlist). Product name: **Tirage**. Taglin
 |---|---|---|---|
 | dec30-tr_before.png / tr_after.png / truroom_before_after.mp4 | assets/check-licence-first/truroom/ | Generated mock rooms; see posting rules | Hero before/after slider + autoplay fallback. Label "AI-generated demo room" |
 | dec30-truroom_furniture_turntables.mp4 | same | Generated mocks | Proof strip loop |
-| mundus-3d stills + emberglass_film.mp4 | assets/check-licence-first/mundus-3d/ | Mundus Dev: marketing use needs Sperid's written OK | HOLD until Sperid says yes |
-| room_before/after_draft, room_after_walkable, world_landing_walkable (.sog) | assets/check-licence-first/3d-files/ | Same Mundus gate (opens in superspl.at/editor) | The 3D "walk your finished room" moment. GATED |
+| mundus-3d stills + emberglass_film.mp4 | assets/check-licence-first/mundus-3d/ | Tolu reports Sperid approval in hand (Dec 30). Keep the written OK on file | Hero 3D stills + film loop |
+| room_before/after_draft, room_after_walkable, world_landing_walkable (.sog) | assets/check-licence-first/3d-files/ | Approved per Tolu (Dec 30); written OK on file | The 3D "step inside your render" tour. SHIPS UNgated |
 | Golden-hour backyard walkthrough (7 stills + 20s) | assets/ok-to-post/backyard/ | CC0 Poly Haven + own code, clean | Ambient background at most; not product proof |
 | Tirage icon x2 + cover hero | Flow project 37ebcf35 (already downloaded) | Made for the brand | Logo, hero art |
 | Mini dramas, MAGI-2 clips, bedtime story, comedy | ok-to-post / personal-only / private | MAGI-2 needs written agreement; private is face/voice/family | NEVER on the landing. These are build-in-public content, not product proof |
@@ -34,13 +34,32 @@ and nothing claims "nothing else changed" until the real pipeline proves it on a
    - eval gate: a render scoring below the quality threshold shows a retry state, never a bad output;
    - every render logged for the eval harness; prompt sets versioned;
    - signup only to save renders or unlock more rooms (Neon Managed Better Auth).
-3. **The 3D moment (gated).** Walkable room_after_walkable.sog as an in-page 3D tour. Build it but
-   ship it behind a feature flag until Sperid's written OK lands. Fallback if refused: rebuild the
-   walkthrough on Idol (Apache 2.0) or license-clean assets.
+3. **The 3D moment (APPROVED, ships in v1).** Walkable room_after_walkable.sog as an in-page 3D
+   tour, a full section: "Step inside your render." Preferred: regenerate a polished walkable room
+   (the Dec 30 files are drafts) on the 3D model. Fallback if the regen slips: ship the draft
+   walkable file now, polish later.
 4. **Proof strip.** Furniture turntable loops + "built in 48 hours" line linking the build log
    (public framing only; use ToXMon/build-log-dec-2026 README-level facts, no private assets).
 5. **Waitlist capture.** After the demo. One field, one button, same email path as today.
 6. **Pro page** stays, restyled to match.
+
+## 3a. New assets to generate for the landing (Dec 30 add, Tolu requested)
+Priority order, with the tool for each:
+1. **The Pull card (highest brand value).** A certificate-style render card: "Tirage No. 001 of
+   your room," numbered edition motif, paper texture, serif numerals. This ties the name to the
+   product visually. Generate on Flow (credits) or the built-in image gen; static PNG, one hero + one in-demo variant.
+2. **Morph loop (5-8s).** One photo transforming into the finished room, cutting between style
+   variants. Generate with LTX-2.5 (commercial-OK under $10M revenue, licence confirmed Dec 28);
+   NOT MAGI-2. Hero background for desktop.
+3. **Sample-room set (4 rooms, licence-clean).** The current set is one living room. Generate 3
+   more before-photos + rendered afters (bedroom, kitchen, home office) so the demo picker feels
+   real. Image gen on Flow or built-in; label AI-generated demo rooms.
+4. **Polished walkable room + furniture turntables.** Regenerate room_after_walkable and the
+   sofa/table (both Dec 30 files are flawed) at higher quality on the 3D model.
+5. **Style grid.** Same room, four finishes (warm oak, modern, industrial, coastal) as a 2x2, to
+   show the style picker before anyone signs up. Image gen, cheap.
+6. **OG/share card.** 1200x630 before/after + tagline for links shared to X/LinkedIn.
+Skip: anything MAGI-2 (commercial needs written agreement), anything from private-do-not-post.
 
 ## 4. Design system (unchanged, taste bar holds)
 Paper `#F5F0E6` / elevated `#FBF8F1` / sunken `#ECE5D6`, ink `#231E17` (muted #6B6257, faint
