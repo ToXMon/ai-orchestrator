@@ -115,3 +115,20 @@ confirm with the game's owner before any store submission (they are playable as-
 The post is the gift: "turned my friend's table game into a real 3D online multiplayer game
 in one weekend — SwiftUI + SceneKit + Supabase, no store account needed to play it." 15s
 clip: physical dice on a table cuts to the phone's 3D tumble landing on the same faces.
+
+## 3D assets (ready, added 2026-12-30)
+
+Build the Table screen with the finished assets in the Corners repo (private): `assets/3d/`
+(https://github.com/ToXMon/corners/tree/master/assets/3d). Read `assets/3d/README.md` first.
+
+- `usdz/`: die, green and red tokens, heart chip, 3x3 player tray, felt table. Use these instead of building the
+  primitives described under Stack.
+- `CornersAssets.swift`: loader, die face-up rotations, scripted roll that lands on the server's result, seat and
+  cell positions, camera, lights. Not yet compiled.
+- `mundus/`: room backdrops made with Mundus (`*_pano.jpg`, 2:1). Set one as `scene.background.contents`. Splat
+  files are not readable by SceneKit; do not add a package for them.
+- The die has 2 faces each of green, red and yellow on opposite sides. The server picks the colour; the client only
+  calls `roll(_:to:at:)`.
+
+**Approval, as stated by Tolu on 2026-12-30:** approval to ship Mundus output has been granted, and it covers the
+third-party models inside Mundus.
