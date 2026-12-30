@@ -109,3 +109,12 @@ Every binary gate in the pipeline is a classifier, so every gate gets its matrix
 - **Critic groundedness**: FP = an unsupported claim (stop condition, never ships); measured by the human-agreement slice.
 - **Judge-vs-human agreement** on the 30-sample slice IS a confusion matrix; the ≥80% target is diagonal mass.
 - **The inversion on the collection side**: recall-first when mining renders for the hard-negative set. Missing a bad render costs nothing today but a worse v2 model; the two regimes are stated separately so nobody optimizes one number everywhere.
+
+## 13. Framework decision (per option, recorded)
+
+- **Render path (v1): no framework.** The DAG is fixed, so a typed TypeScript orchestrator + zod schemas beats any agent framework on control, debuggability and dependency churn. LangChain/LangGraph rejected here: their value is agentic state machines and tool loops; TrueRoom's render path deliberately has neither, and their abstraction tax lands exactly where the SSIM gate needs determinism.
+- **Background agents (curator, triage, eval runner): the Hendrixer background-agents shape, not his repo.** Scott Moss's Hendrixer/background-agents is a one-day TypeScript workshop harness, but its pattern is the right one for nightly jobs: durable workflow runs, a narrow action catalog, the harness (not the model) owning approval, retries, decision limits and terminal status. It is TypeScript and Inngest-shaped, so it composes with the web app instead of fighting it.
+- **AdalFlow (SylphAI-Inc): keep, for the v2 distill loop.** Not stale: PyPI shows a Nov 1, 2026 release. It is a PyTorch-like library whose teacher-student textual-gradient optimization (LLM feedback as gradients, few-shot bootstrap) is precisely the student-model / prompt-optimization machinery the distill loop needs, with eval + tracing built in. Python-side: eval harness and future optimizer, never the render path.
+- **PydanticAI: only if the Python agent side grows.** Good typed-agent ergonomics, but running two agent frameworks for one pipeline is a smell; v1 needs zero.
+- **Goose (Block): rejected.** A local agent harness for extending a desktop assistant; wrong shape for a server-side render pipeline.
+- **Andrew Ng course frameworks: teaching material, not a runtime.** Their patterns (reflection, tool use, planning) are already encoded in this spec's node contracts.
