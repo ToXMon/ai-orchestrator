@@ -118,3 +118,14 @@ Every binary gate in the pipeline is a classifier, so every gate gets its matrix
 - **PydanticAI: only if the Python agent side grows.** Good typed-agent ergonomics, but running two agent frameworks for one pipeline is a smell; v1 needs zero.
 - **Goose (Block): rejected.** A local agent harness for extending a desktop assistant; wrong shape for a server-side render pipeline.
 - **Andrew Ng course frameworks: teaching material, not a runtime.** Their patterns (reflection, tool use, planning) are already encoded in this spec's node contracts.
+
+## 14. Classical decision / classifier models: where they fit
+
+Principle: LLM and vision nodes handle semantics; small learned models handle gating, routing and calibration where they are cheaper, faster and evaluable. Rules are the v1 baseline; a learned head REPLACES a rule only when the golden set shows lift.
+
+- **Capture gate (on-device, v1):** tiny quality classifier (blur, exposure, room coverage; MobileNet-class, Core ML / NNAPI) decides accept / retry-with-guidance before any server spend. Business: kills wasted renders and shortens time-to-first-render.
+- **Style head:** embedding + linear head over the six-style vocab as the cheap pass; the LLM classifier runs only below the confidence threshold. The calibrated probability is the only confidence the UX copy may quote.
+- **Intent router:** small classifier over the top edit verbs takes the fast path; the LLM parser handles the rest. Latency and cost per session.
+- **Calibration:** every head reports a probability; thresholds are tuned on the golden set to hit the precision targets in section 12, then treated as business dials, not engineering constants.
+- **Business / customer mapping:** capture-gate precision = wasted spend; gate FN rate = user friction (re-takes); intent-router threshold = session cost and free-render conversion; judge FP rate = review and complaint exposure.
+- **Not v1:** churn, lead-scoring, or price-band models. They wait for ledger volume in v2+.
