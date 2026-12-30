@@ -1,4 +1,12 @@
-# TrueRoom: photo-first home visualizer — iOS brief (Cursor flow)
+## BRAND: TIRAGE (confirmed by Tolu Dec 30 ~1:55pm ET)
+Product name is **Tirage** everywhere below (TrueRoom references predate the rename; the
+clearance trail lives in truroom-brand.md, commit 5f836ee). Store copy, bundle id and all
+UI strings use Tirage; tagline "Your room, printed true."; icon = serif T + terracotta
+plumb bob on paper #F5F0E6 (variants in Flow project 37ebcf35, hero tile downloaded).
+Repo/alias note: this brief's filename keeps truroom for continuity; web repo may be
+renamed ToxMon/trirage-web -> tirage-web by Tolu on GitHub (his call, not the build agent).
+
+# Tirage: photo-first home visualizer — iOS brief (Cursor flow)
 
 Date: 2026-12-30 | Origin: ideabrowser (idea BLD-34, from @quinton_ch quoting cabinetplanner.app) | Score 7.5
 Platform: iOS via Expo / React Native + TypeScript (shared core with the Android and web briefs)
@@ -6,7 +14,7 @@ Design system: `cursor-briefs/assets/truroom-design-system.md` (binding). Stitch
 GTM plan: https://wajo.ai/d/89a36151-6175-422c-a1b6-6098f718e102
 
 ## Why this build
-Every AI room-visualizer loses the room. Users compare six apps on the same photo and the shell (walls, windows, floor, doors) drifts or gets replaced, so the render is fiction and they stop trusting it. TrueRoom's entire position is the opposite claim: the shell is provably untouched, every change carries a provenance chip, and a before/after slider proves it on screen. Consumer tier is the funnel; contractor preview seats ($49–99/mo) are the revenue line later; shop-the-look UCP checkout is v2.
+Every AI room-visualizer loses the room. Users compare six apps on the same photo and the shell (walls, windows, floor, doors) drifts or gets replaced, so the render is fiction and they stop trusting it. Tirage's entire position is the opposite claim: the shell is provably untouched, every change carries a provenance chip, and a before/after slider proves it on screen. Consumer tier is the funnel; contractor preview seats ($49–99/mo) are the revenue line later; shop-the-look UCP checkout is v2.
 
 ## The one-line test
 "An interior-design magazine that happens to be able to prove its claims." Photo-first editorial, warm neutrals (#F5F0E6 linen, #231E17 ink, #B4552D terracotta), Fraunces display serif, provenance chips as the signature interaction.
@@ -69,10 +77,10 @@ v1 is free + waitlist (no store account until social traction justifies it — s
 
 ## V1 pass (Dec 30 2026 ~11:30am ET): name verdict + competitor landscape + FDE notebook pass + auth
 
-### Name verdict: TrueRoom COLLIDES — rename before any public listing
+### Name verdict: Tirage COLLIDES — rename before any public listing
 Live US App Store scan (iTunes Search API, Dec 30 2026):
-- "TrueRoom" — Wyatt Shaw (com.crucible.movescan), 0 ratings, exact name.
-- "TrueRoom: Virtual Staging" — Quyen Ngo (com.quyenngo.trueroom), 1 rating, exact name AND same category.
+- "Tirage" — Wyatt Shaw (com.crucible.movescan), 0 ratings, exact name.
+- "Tirage: Virtual Staging" — Quyen Ngo (com.quyenngo.trueroom), 1 rating, exact name AND same category.
 - TruRooms Inc. — furniture e-commerce, 27,000+ customers, trurooms.com (ZoomInfo).
 - truroom.com resolves (302). truroom.app / truroom.ai show no DNS (registration unconfirmed).
 - Roomie AI already brands "Home Visualizer AI": the generic descriptor is contested too.
@@ -149,7 +157,7 @@ Binding v1 requirements added by this teardown:
 2. Stack: Expo (SDK 55) + Expo Router, Neon Postgres + Managed Better Auth (expoClient, Sign in with Apple + Google), Neon branches (dev branch = eval branch), Infisical for every secret, Surplus API for renders/critic/judge, preemptive-prompter 1.1m-param on-device head per spec 16 amendment (beta noncommercial).
 3. Eval rails live from day one: golden set dev/fresh/launch splits, nightly curator, SSIM gate in CI, rationale-before-verdict contracts, idempotency keys on the paid render node, stub models in unit tests.
 4. Web repo exists: github.com/ToXMon/truroom-web (0d34a12, waitlist + pipeline POC). The iOS build is a new repo; reuse the design tokens and the proof-view components from the web POC where they port.
-5. Store-listing gate: rename decision from Tolu BEFORE any public listing (TrueRoom collides, see v1 pass above). Build proceeds under the working name; no TestFlight public link until renamed.
+5. Store-listing gate: rename decision from Tolu BEFORE any public listing (Tirage collides, see v1 pass above). Build proceeds under the working name; no TestFlight public link until renamed.
 6. Acceptance for "demo ready": one real room photo through the full loop (photo -> segment -> edit set -> Surplus render -> SSIM gate -> provenance chips + stage strip -> share card) with zero dev-mode toggles, on a provisioned iPhone, and the flag-this-render button writing to the trace ledger.
 7. Run tools/appstore_rea.py --search on "AI room redesign" before writing the App Store listing copy; the complaint themes above are the listing's keyword seed.
 
@@ -166,3 +174,9 @@ clay #B4552D, Fraunces + Instrument Sans). Icon + brand hero generated in Flow.
 All "TrueRoom" references in store copy, bundle ids, and waitlist copy become "Tirage"
 (com.tirage.app / bundle naming for the build agent to settle: tirage.ios or
 app.tirage.ios).
+
+## KICKOFF STATUS: CLEARED (Dec 30 ~2:00pm ET)
+- Name: Tirage, confirmed.
+- Auth: Neon Managed Better Auth. AI/FDE: sections 9-16 incl. Jev decision-head eval + Infisical secrets.
+- Store copy rule: run tools/appstore_rea.py re-check before writing any listing copy.
+- One-shot checklist in this brief is final. Build agent: start at section 0.
