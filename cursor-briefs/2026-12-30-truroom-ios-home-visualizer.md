@@ -57,5 +57,9 @@ The 3D walkthrough (mundus dev open weights: 1–4 photos or a panorama → expl
 ## Out of scope (v1)
 Payments/contractor seats, conversational voice agent (engagement-gated v2, LiveKit default when it opens), SFT/distill training, 3D mode beyond the flag stub, UCP shop-the-look checkout.
 
+
+## Evals, dataset curation, and the distill runway (v1)
+
+Same spine as the web brief (binding, don't trim it): every teacher render logs the training triple (edit intent, mask ref, style vocab, input photo, teacher model + params, output, critic verdict, five rubric scores, SSIM outside mask, human keep/toss), exportable JSONL. Golden set of 25-50 real human-labeled rooms gates every pipeline change. Rubric judge stays the spine, never SFT fuel; judge on a different model family than the generator. Distill trigger: >=500 accepted teacher renders starts the v2 $0.02 student run on the logged triples. The ~$0.10/user/mo teacher subsidy is dataset acquisition, already budgeted.
 ## Money note
 v1 is free + waitlist (no store account until social traction justifies it — standing rule). Surplus teacher-tier ≈ $0.10/user/mo at 3 renders/day; the subsidy line is already budgeted in the GTM plan.

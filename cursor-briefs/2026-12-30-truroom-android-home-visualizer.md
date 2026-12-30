@@ -57,5 +57,9 @@ rooms, captures (originals verbatim; **per-room photo sets of 1–4 photos + opt
 ## Out of scope (v1)
 Play Store listing, payments/contractor seats, conversational voice agent (v2, LiveKit when open), SFT/distill, 3D beyond the flag stub, UCP checkout.
 
+
+## Evals, dataset curation, and the distill runway (v1)
+
+Same spine as the web brief (binding, don't trim it): every teacher render logs the training triple (edit intent, mask ref, style vocab, input photo, teacher model + params, output, critic verdict, five rubric scores, SSIM outside mask, human keep/toss), exportable JSONL. Golden set of 25-50 real human-labeled rooms gates every pipeline change. Rubric judge stays the spine, never SFT fuel; judge on a different model family than the generator. Distill trigger: >=500 accepted teacher renders starts the v2 $0.02 student run on the logged triples. The ~$0.10/user/mo teacher subsidy is dataset acquisition, already budgeted.
 ## Money note
 v1 free + waitlist; Surplus subsidy ≈ $0.10/user/mo at 3 renders/day, already in the GTM budget. No store fees until traction gate clears.

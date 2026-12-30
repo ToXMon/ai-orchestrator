@@ -36,5 +36,14 @@ Waitlist target 500–1,000 emails by v1 ship; soft X launch Jan 4–7; every pr
 ## Out of scope (v1)
 Auth beyond anonymous, payments/contractor seats, 3D runtime, conversational agent, UCP shop-the-look checkout.
 
+
+## Evals, dataset curation, and the distill runway (v1)
+
+The teacher phase IS the dataset phase. V1's expensive renders buy the v2 model's training data; nothing about that is deferred.
+
+- **Teacher-as-data**: every restyle call logs a training triple to the render table: edit intent text, mask ref, style vocab, input photo, teacher model id + params, output render, critic verdict + reasoning, five rubric scores, SSIM outside mask, human action (kept / tossed / re-run). Exportable as JSONL for the v2 fine-tune.
+- **Golden set**: 25-50 real rooms (owner's living room, kitchen, brother-in-law's two, plus consented others), human-labeled for shell integrity and style accuracy. The pytest gate runs this set on every pipeline or model change before anything ships.
+- **Rubric stays the spine, not SFT fuel**: the five preregistered checks gate surfacing; the judge runs on a different model family than the generator. Train v2 only on paired image data from accepted renders; critic prose is evaluation signal, not training data.
+- **Distill trigger**: at >=500 human-accepted teacher renders, start the v2 student run (Flux Edit class, ~$0.02/render) on the logged triples, gated by the same golden set. Until then the ~$0.10/user/mo subsidy is the cost of buying the dataset, already in the GTM budget.
 ## Money note
 Host $0 on Akash free budget; Surplus subsidy ≈ $0.10/user/mo at 3 renders/day; already in the GTM plan.
