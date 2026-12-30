@@ -92,3 +92,8 @@ The 50-page CDJ MasterClass companion (Condé Nast, sent Dec 29) is the source o
 | Teaching voice (the whole document's register) | The critique card's voice rules: name what you see, teach one principle, no generic praise | Grounding check: every claim must cite a visible edit or region |
 
 Same mapping governs the taste-skill's design-critic spec (5 CDJ pattern rules + 6-style vocab extracted Dec 29 into the vet page, v4). The critic's prompt brief cites the source section for every clause, so prompt changes trace back to the resource instead of drifting.
+
+## 11. Shop-the-look UCP runway (v1 collects, v2 sells)
+- v1: the critic's investment-piece checks flag buyable items in every render (item, region, style vocab, price band) and the ledger stores them with the render. No checkout in v1, no payments at all until the traction gate clears.
+- v2: TrueRoom's own UCP agent profile (UCP-Agent identity) turns a render into a shoppable cart: provenance chip → item → agent-completed checkout with machine-payable flow, receipts and refunds tracked in the same ledger that proved the render. The stored v1 item flags are what make the cart possible on day one; nothing is scraped or guessed at checkout time.
+- Eval tie-in: receipt-completeness is a rubric check from launch, so the dataset that trains v2's cart is the same one that grades the critic.
