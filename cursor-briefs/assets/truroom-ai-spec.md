@@ -97,3 +97,15 @@ Same mapping governs the taste-skill's design-critic spec (5 CDJ pattern rules +
 - v1: the critic's investment-piece checks flag buyable items in every render (item, region, style vocab, price band) and the ledger stores them with the render. No checkout in v1, no payments at all until the traction gate clears.
 - v2: TrueRoom's own UCP agent profile (UCP-Agent identity) turns a render into a shoppable cart: provenance chip → item → agent-completed checkout with machine-payable flow, receipts and refunds tracked in the same ledger that proved the render. The stored v1 item flags are what make the cart possible on day one; nothing is scraped or guessed at checkout time.
 - Eval tie-in: receipt-completeness is a rubric check from launch, so the dataset that trains v2's cart is the same one that grades the critic.
+
+## 12. Metrics: confusion matrices and precision/recall at the decision nodes
+
+Every binary gate in the pipeline is a classifier, so every gate gets its matrix, with the cost of each error stated on its scorecard BEFORE the run:
+
+- **Rubric judge**: TP = pass on a good render; FP = judge passes a bad one and it ships (the trust-killer, the worst outcome in a trust product); FN = judge fails a good one (a wasted ~$0.10 and a retry); TN = correct block. Precision-first at every gate the user sees; F1 is the trade-off dial and its setting is recorded on the scorecard.
+- **SSIM shell gate**: deterministic threshold, same matrix. FP = drifted shell ships (worst case); FN = fine render blocked (friction). Threshold is tuned on the golden set's human shell labels, then frozen for launch-gate runs.
+- **Style classifier**: a real 6x6 confusion matrix plus an abstain row (`no_clear_vocab`). Per-class precision = when the pipeline says "midcentury", the room is midcentury (a wrong label anchors a drifted restyle); per-class recall = how many true members of a style we catch. Off-diagonal mass (traditional ↔ organic modern is the predicted hard pair) drives vocab-caption fixes; abstain tuning trades FN (forced guesses) against coverage.
+- **Intent parser**: FP = the wrong edit is applied (costly, trust-damaging); FN = `needs_review` fallback (safe, one extra tap). Precision-first, certified on D3.fresh.
+- **Critic groundedness**: FP = an unsupported claim (stop condition, never ships); measured by the human-agreement slice.
+- **Judge-vs-human agreement** on the 30-sample slice IS a confusion matrix; the ≥80% target is diagonal mass.
+- **The inversion on the collection side**: recall-first when mining renders for the hard-negative set. Missing a bad render costs nothing today but a worse v2 model; the two regimes are stated separately so nobody optimizes one number everywhere.
