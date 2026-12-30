@@ -129,3 +129,11 @@ Principle: LLM and vision nodes handle semantics; small learned models handle ga
 - **Calibration:** every head reports a probability; thresholds are tuned on the golden set to hit the precision targets in section 12, then treated as business dials, not engineering constants.
 - **Business / customer mapping:** capture-gate precision = wasted spend; gate FN rate = user friction (re-takes); intent-router threshold = session cost and free-render conversion; judge FP rate = review and complaint exposure.
 - **Not v1:** churn, lead-scoring, or price-band models. They wait for ledger volume in v2+.
+
+## 15. Decision-model hosting: the "Jev" head + Infisical for secrets
+- The three classifier heads (capture gate, style head, intent router, section 14) are the small, type-safe decision model. Every head's I/O is schema-wrapped (zod on the TS side, pydantic on the Python side); schema-invalid output is a node failure, never a guess.
+- Three host candidates go into ONE eval table, decided on the golden set with the section-12 precision targets. Pick per head by (precision, latency, $/1k calls); no head ships on vibes:
+  1. **On-device**: quantized head (Core ML / NNAPI / TFLite). Zero latency, zero per-call cost, works offline. Default lane for the capture gate; weakest where context is needed.
+  2. **Open-weight on Akash**: sub-1B-class model or distilled head behind one container, same Akash budget discipline as the app. The lane for style head + intent router once golden-set volume is real.
+  3. **Venice (cheap hosted open-weight)**: the super-cheap API lane pre-volume. The no-logs posture fits the room-photo privacy story, but it is still a third-party call on user photos: same consent framing as any cloud node.
+- Secrets (v1): **Infisical** is the secret store and key management for the web app and the background agents — Surplus key, Supabase keys, Akash certs, and the future UCP/checkout credentials. Server processes pull at boot via the Infisical SDK; CI pulls via a service token scoped to the eval role. No raw secrets in any env file on a deploy target; `.env.example` carries INFISICAL_* references only. Local dev may still use a gitignored `.env.local`; Infisical wraps deploys, not dev.
