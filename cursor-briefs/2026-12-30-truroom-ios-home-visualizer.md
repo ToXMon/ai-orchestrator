@@ -152,3 +152,17 @@ Binding v1 requirements added by this teardown:
 5. Store-listing gate: rename decision from Tolu BEFORE any public listing (TrueRoom collides, see v1 pass above). Build proceeds under the working name; no TestFlight public link until renamed.
 6. Acceptance for "demo ready": one real room photo through the full loop (photo -> segment -> edit set -> Surplus render -> SSIM gate -> provenance chips + stage strip -> share card) with zero dev-mode toggles, on a provisioned iPhone, and the flag-this-render button writing to the trace ledger.
 7. Run tools/appstore_rea.py --search on "AI room redesign" before writing the App Store listing copy; the complaint themes above are the listing's keyword seed.
+
+## RENAME VERDICT UPDATE (Dec 30 ~1:45pm ET — supersedes the plumb vote above)
+Brand pass complete (see truroom-brand.md in this folder, commit f85e226). New name:
+**Tirage** (tee-RAHZH) — the fine-art print term for an authenticated, numbered pull from
+an edition. The product promise IS a tirage: every render is an authenticated pull of the
+user's real room; provenance chips = edition notes, ledger = the colophon. Clearance:
+no US App Store app named Tirage (checked via iTunes search API), tirage.app has no DNS
+(avail), tirage.com registered (acquisition is Tolu's call, optional), no exact TIRAGE
+marks surfaced in the USPTO/Justia index (formal counsel check before filing is Tolu's).
+Tagline: "Your room, printed true." Palette/type unchanged (paper #F5F0E6, ink #231E17,
+clay #B4552D, Fraunces + Instrument Sans). Icon + brand hero generated in Flow.
+All "TrueRoom" references in store copy, bundle ids, and waitlist copy become "Tirage"
+(com.tirage.app / bundle naming for the build agent to settle: tirage.ios or
+app.tirage.ios).
