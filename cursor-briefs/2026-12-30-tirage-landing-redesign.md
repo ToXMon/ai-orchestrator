@@ -4,6 +4,37 @@ Prepared Dec 30, 2026 ~2:10pm ET after Tolu deployed truroom-web and called it u
 Source material: ToXMon/build-log-dec-2026 (assets, videos, 3D files, licence notes) and the
 current app (/demo, /pipeline, /pro, waitlist). Product name: **Tirage**. Tagline: "Your room, printed true."
 
+## 0. Start here (updated Dec 30, ~4:10pm ET): the page and assets are built
+
+Everything is on the **`tirage-assets` branch** of `ToXMon/truroom-web`, not on `main`. Nothing has been merged or deployed.
+
+```
+git clone -b tirage-assets https://github.com/ToXMon/truroom-web.git
+cd truroom-web && npm ci && npm run build && npm start   # Node 20+, port 3000
+```
+
+- Code: https://github.com/ToXMon/truroom-web/tree/tirage-assets
+- Assets: https://github.com/ToXMon/truroom-web/tree/tirage-assets/public/tirage (its README maps every file to a page section)
+- One file directly: `https://raw.githubusercontent.com/ToXMon/truroom-web/tirage-assets/public/tirage/<path>`,
+  for example `.../public/tirage/loop/morph.mp4` or `.../public/tirage/tour/room.sog`
+
+Building in a different app or framework: copy `public/tirage/` as is. The parts to port are
+`components/` (slider, sample picker, 3D tour with PlayCanvas), `app/api/sample` and `lib/guard.ts`.
+
+**Deploying on another platform**
+- Needs a Node server (`npm start`, or the `Dockerfile`, which has not been test-built).
+- Waitlist emails and render logs are files in `data/`. Use a persistent disk. On Vercel or Netlify they
+  are lost, so move them to a database first (Neon Postgres is the suggested path).
+- Run one instance: the rate limit and daily cap are held in memory.
+- Set `NEXT_PUBLIC_SITE_URL` before building. Every setting is listed in `.env.example`.
+- Sample rooms serve seeded renders (free) unless `SAMPLE_LIVE=1` and the Surplus variables are set.
+
+**Before turning on live renders:** the seeded mock pairs score only 0.57 to 0.72 on the shell gate, far below
+its 0.99 threshold. That suggests a full restyle from an image model would mostly show "try again". Test with
+the real edit model and tune the allowed-change areas in `lib/samples.ts` before setting `SAMPLE_LIVE=1`.
+
+**Still open:** signup to save renders (Neon Auth), brand icon and cover art (not in the repos), merge to `main`.
+
 ## 1. Diagnosis (why it feels underwhelming)
 - The site sells a promise. Nothing on it shows a photo becoming a render. For this product the
   landing IS the demo; the visitor should see a room transform in the first 3 seconds.
@@ -67,18 +98,20 @@ Paper `#F5F0E6` / elevated `#FBF8F1` / sunken `#ECE5D6`, ink `#231E17` (muted #6
 Provenance tokens for section accents. No gradient slop, no glassmorphism, no AI-slop copy.
 
 ## 5. Tech notes
-- Keep Next.js app router; deploy stays on Akash (0.5 CPU / 1.5 GB, ~$1.18/mo is enough; video is
-  lazy-loaded, poster-first, <video muted loop playsinline>, total added media ~10 MB).
+- Keep Next.js app router; host is open (see section 0). Video is
+  lazy-loaded, poster-first, <video muted loop playsinline>. The 3D room (12 MB) loads only on a button press.
 - Slider: CSS clip-path + pointer events, no library. 3D: web component viewer for .sog, lazy.
-- Commit the landing media into the repo under /public so the build is self-contained.
+- Landing media is committed under `public/tirage/` on the `tirage-assets` branch.
 - Keep waitlist storage on the server disk for v1 (email capture only), note Neon Postgres as the
   upgrade path.
 
 ## 6. One-shot checklist
-- [ ] Copy brand bible from truroom-brand.md
-- [ ] Pull truroom assets from build-log repo into /public (with the label requirement)
-- [ ] Hero slider + autoplay fallback
-- [ ] Sample flow wired to pipeline POC with rate limit + eval gate + watermark
-- [ ] 3D tour component behind flag
-- [ ] Proof strip + waitlist capture + pro restyle
-- [ ] Mobile pass + Lighthouse >= 90
+- [x] Brand bible copied to `docs/brand.md`
+- [x] Assets in `public/tirage/`, labelled as AI-generated
+- [x] Hero slider + autoplay fallback
+- [x] Sample flow with rate limit, daily cap, queue, shell gate and watermark (seeded by default; live path tested against a stand-in model only)
+- [x] 3D tour, loads on click (`NEXT_PUBLIC_TOUR_3D=0` hides it)
+- [x] Proof strip, waitlist capture, pro page renamed
+- [x] Mobile pass; local Lighthouse performance 95 mobile, 98 desktop
+- [ ] Signup to save renders
+- [ ] Live renders checked against the real edit model
