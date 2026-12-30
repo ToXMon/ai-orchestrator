@@ -26,6 +26,7 @@ Same Supabase tables: rooms, captures (originals verbatim; 1–4 photos + option
 Waitlist target 500–1,000 emails by v1 ship; soft X launch Jan 4–7; every proof card render on web is shareable content (the proven "same ugly room, six apps" format). The web app is also the UGC factory for the clips: run the four real rooms through the pipeline and export the before/after strips.
 
 ## Acceptance criteria
+- [ ] [AI spec ship-blockers] every agent has a prompt brief + filled scorecard; golden set ≥25 labeled rooms pre-launch; CI eval gate red blocks deploy; nightly JSONL export running.
 - [ ] Upload → restyled proof view works end-to-end with Surplus teacher-tier edit models; key never client-side.
 - [ ] SSIM shell gate enforced server-side; failures return the original + explanation.
 - [ ] Critique card renders on every success; cost logged per render.
@@ -38,6 +39,8 @@ Auth beyond anonymous, payments/contractor seats, 3D runtime, conversational age
 
 
 ## Evals, dataset curation, and the distill runway (v1)
+
+Binding spec: `cursor-briefs/assets/truroom-ai-spec.md` (full detail there — this brief implements it server-side). Agent contracts (intent parser, style classifier, critic, rubric judge) each ship with a prompt brief + filled pilot scorecard; background agents: nightly dataset curator, golden-set triage, CI eval runner. Ship-blockers live in that spec's section 6 and count in the acceptance criteria below.
 
 The teacher phase IS the dataset phase. V1's expensive renders buy the v2 model's training data; nothing about that is deferred.
 

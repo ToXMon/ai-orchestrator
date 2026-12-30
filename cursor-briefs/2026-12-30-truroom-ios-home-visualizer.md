@@ -45,6 +45,7 @@ The 3D walkthrough (mundus dev open weights: 1–4 photos or a panorama → expl
 - Web app carries the same shared core (see web brief) — the four GTM clips (brother-in-law ×2, living room, kitchen) get rendered there.
 
 ## Acceptance criteria
+- [ ] [AI spec ship-blockers] every agent has a prompt brief + filled scorecard; golden set ≥25 labeled rooms pre-launch; CI eval gate red blocks deploy; nightly JSONL export running.
 - [ ] Shell-preservation gate passes on-device (SSIM > 0.99 outside mask) and demonstrably blocks a bad edit.
 - [ ] Every surfaced change has a provenance chip that opens its ledger entry.
 - [ ] Before/after compare works on any render, including failed-gate blocks (show original).
@@ -59,6 +60,8 @@ Payments/contractor seats, conversational voice agent (engagement-gated v2, Live
 
 
 ## Evals, dataset curation, and the distill runway (v1)
+
+Binding spec: `cursor-briefs/assets/truroom-ai-spec.md` (on-device gate + curator client). Agent contracts (intent parser, style classifier, critic, rubric judge) each ship with a prompt brief + filled pilot scorecard; background agents: nightly dataset curator, golden-set triage, CI eval runner. Ship-blockers live in that spec's section 6 and count in the acceptance criteria below.
 
 Same spine as the web brief (binding, don't trim it): every teacher render logs the training triple (edit intent, mask ref, style vocab, input photo, teacher model + params, output, critic verdict, five rubric scores, SSIM outside mask, human keep/toss), exportable JSONL. Golden set of 25-50 real human-labeled rooms gates every pipeline change. Rubric judge stays the spine, never SFT fuel; judge on a different model family than the generator. Distill trigger: >=500 accepted teacher renders starts the v2 $0.02 student run on the logged triples. The ~$0.10/user/mo teacher subsidy is dataset acquisition, already budgeted.
 ## Money note
