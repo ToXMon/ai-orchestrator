@@ -3,7 +3,13 @@
 Date: 2026-12-30 | Origin: Tolu's request (owner of the physical game is known to him) | Score: build for showcase + owner gift
 Platform brief: **iOS, built with Cursor + Xcode.** The Android twin brief (Antigravity) is
 `2026-12-30-corners-android-antigravity.md` in this folder; both share the same game service
-(Section 4), so iOS and Android players end up in the same rooms.
+("Game service: Convex" below), so iOS and Android players end up in the same rooms.
+
+## v1 goal (updated 2026-12-30)
+
+The first iOS build must be **really playable over the internet by 2-6 people on their own iPhones, installed
+through TestFlight**: the game's owner, Tolu and invited players. Online multiplayer is the v1 mode. Pass-and-play
+is not v1. Server: **Convex** (Section "Game service"). TestFlight steps and owner setup are near the end.
 
 ## Problem / why this build
 
@@ -21,8 +27,8 @@ Platform brief: **iOS, built with Cursor + Xcode.** The Android twin brief (Anti
 - Screens: Home (create room / join by 6-char code / rules), Lobby (players, round settings),
   **Table** (the 3D scene, below), Turn overlay (roll + hold), Resolution banner, Round win /
   elimination / match end, Rules panel, Rematch.
-- Data model: `rooms`, `players`, `rounds`, `turns`, `events` (Section 4).
-- Services: Supabase (free tier) — Postgres + Realtime + Edge Functions + anonymous auth.
+- Data model: `rooms`, `players`, `events` (see Game service).
+- Services: Convex (free plan): database, server functions and live subscriptions. No login screen.
   Out of scope: public matchmaking, accounts, AI opponents, chat, monetization.
 
 ## Game rules (authoritative for the build; locked defaults)
@@ -53,9 +59,9 @@ confirm with the game's owner before any store submission (they are playable as-
 
 ## Stack
 
-- **SwiftUI + SceneKit (RealityKit optional).** Xcode 16 project, iOS 17+ minimum,
+- **SwiftUI + SceneKit.** Apple has deprecated SceneKit (it still runs; `assets/3d` uses it). Moving to RealityKit later keeps the USDZ files. Xcode 16 project, iOS 17+ minimum,
   iPhone-first portrait. Cursor drives Xcode via the Xcode build tools; no third-party
-  packages beyond the Supabase Swift SDK (MIT).
+  packages beyond the official Convex Swift SDK (`https://github.com/convex/convex-swift`).
 - **3D:** SceneKit scene. Felt table = plane textured with `assets/web/board.jpg`
   (1200px); 6 player areas arranged around it (each a 3x3 grid of low cells); chips =
   low-poly cylinders (rounded bevel) with `token-green.jpg` / `token-red.jpg` /
@@ -67,23 +73,58 @@ confirm with the game's owner before any store submission (they are playable as-
   `ASSETS.md`).
 - **Sound:** none in v1 (optional SystemSoundID ticks on roll).
 
-## Shared game service (identical in both platform briefs)
+## Game service: Convex (shared with the Android brief)
 
-- Supabase project (free tier): anonymous auth, tables `rooms(code, state jsonb, phase)`,
-  `players(room_id, seat, name, emoji, hearts, board jsonb, kept_hearts)`,
-  `turns(room_id, player, rolls jsonb, holds jsonb)`, `events(room_id, type, payload, ts)`.
-- **Server-authoritative rolls:** an Edge Function `roll` generates dice with
-  `crypto.getRandomValues`-equivalent (server RNG), writes the result to `events` BEFORE the
-  client ever sees it, advances state. The client only animates. This is the fairness core:
-  no device ever computes an outcome.
-- **Realtime:** one Realtime channel per room; state broadcast on every commit; client
-  renders from state, never from local mutation.
-- Reconnect: client re-reads full room state on resume; a disconnected player's turn waits
-  (grace timer 60s, then auto-pass with a "passed" event).
-- Turn notification: **Android gets FCM push from an Edge Function ("your roll"). iOS v1
-  ships WITHOUT remote push** (APNs needs the paid Apple developer account; store accounts
-  wait for traction) — iOS instead: local notifications only while the app is backgrounded
-  with the room open, plus a live "your turn" badge on open. Note the gap in the README.
+Why Convex: official Swift and Kotlin clients (so iOS and Android can share rooms), server functions in TypeScript,
+live queries push every change to all players, `Math.random()` inside a mutation is a seeded strong generator, and the
+free plan (1M function calls and 0.5 GB a month) is far more than this game needs.
+Docs: https://docs.convex.dev/quickstart/swift , https://docs.convex.dev/functions/runtimes ,
+https://docs.convex.dev/production/state/limits
+
+Project layout: `convex/schema.ts`, `convex/rooms.ts`, `convex/game.ts`, `convex/rules.ts` (pure functions with
+tests), and the iOS app in `ios/`.
+
+**Tables**
+- `rooms`: code (6 chars, indexed), hostSeat, phase (lobby | rolling | choosing | roundOver | matchOver), turnSeat,
+  rollsLeft, dice[3], held[3], round, version, updatedAt.
+- `players`: roomId, seat 0-5, secret (never returned by any query), name, emoji, hearts, keptHearts, board[9], lastSeenAt.
+- `events`: roomId, seq, type (roll | place | remove | heart | pass | round | match), payload.
+
+**Identity without accounts.** On first launch the app makes a random 128-bit `secret` and keeps it in the Keychain.
+Every mutation sends it; the server maps it to a seat. A player can only act for their own seat, and rejoining with the
+same secret restores the seat. Anyone with the room code can join an open lobby, which is fine for friends.
+
+**Mutations** (all rules run here, never on the phone)
+- `createRoom(secret, name, emoji)` -> code. `joinRoom(code, secret, name, emoji)`. `leaveRoom`.
+- `startMatch` (host only, 2-6 players): pick the first roller at random.
+- `roll(code, secret, held, version)`: reject unless it is your turn and `version` matches (stops double taps);
+  roll the dice not held with `Math.random()`; write the `events` row and new state in the same transaction; apply
+  all-same, free-roll and pass rules.
+- `resolve(code, secret, choice, targetSeat, cell, version)`: the green / red / wild choice, validated against the board.
+- `heartbeat(code, secret)` every 15s. If the active player is silent for 60s the server passes the turn (schedule the
+  check with `ctx.scheduler.runAfter`), and writes a `pass` event.
+- `rematch` (host): same code, state reset.
+
+**Query** `roomState(code, secret)`: the room, players without secrets, the last 20 events, and `yourSeat`. The app
+subscribes to it and renders only from it. On foreground or reconnect the subscription re-delivers current state.
+
+**Server settings.** Keep separate dev and production deployments. The TestFlight build must point at the
+**production** URL (`npx convex deploy`), set in a Release xcconfig. Delete rooms untouched for 7 days with a cron.
+
+### First thing to build: a two-phone spike
+Before any 3D: create room, join by code, roll, both screens show the same dice, kill and reopen the app and keep your
+seat. Run it on two real devices against a Convex deployment. Only then build the table.
+
+### Servers considered (checked 2026-12-30)
+| Option | Verdict |
+|---|---|
+| **Convex** | Chosen. Official Swift and Kotlin SDKs, $0 at this scale. |
+| **SpacetimeDB** | Feasible, not first choice. It suits the game (server reducers, seeded `ctx.random`, live table sync) and its free plan (2,500 TeV, about 3M calls) pauses after a week idle but resumes by itself. But the official client SDKs are Rust, C#, TypeScript and Unreal: **no official Swift or Kotlin**. Community Swift SDKs exist, mainly https://github.com/ekscrypto/spacetimedb-swift-sdk (MIT, iOS 15+, self-described beta, one maintainer). Pro plan $25/month. https://spacetimedb.com/docs/clients , https://spacetimedb.com/pricing |
+| Supabase | Works, official Swift SDK. Free projects pause after 7 quiet days and need a manual restore, bad for an occasional game night. Pro from $25/month. https://supabase.com/docs/guides/platform/free-project-pausing |
+| Apple Game Center turn-based | No server to run, but Apple only (no Android) and the dice would be rolled on a player's phone. https://developer.apple.com/documentation/gamekit/gkturnbasedmatch |
+
+Not in v1: push notifications (possible with the paid Apple account; show a "your turn" badge and a haptic while the
+app is open), matchmaking, chat, accounts.
 
 ## Core flow
 
@@ -110,10 +151,39 @@ confirm with the game's owner before any store submission (they are playable as-
 6. Rules panel matches `RULES.md` line for line, with the six [OWNER] questions listed
    under "confirming with the owner".
 
+## Also required
+
+- `convex/rules.ts` has tests for: hold and reroll, the free-roll chain, all three same-colour outcomes, each wild
+  option, all 8 winning lines, heart loss for every non-winner, elimination at 0, and round starting order.
+- Haptics: light when dice land, medium on token placement, heavy on heart loss. VoiceOver labels on dice, hold
+  toggles and board cells.
+
+## TestFlight release and setup
+
+**One-time, by Tolu (needs a Mac with Xcode):**
+1. Join the Apple Developer Program, 99 USD a year: https://developer.apple.com/programs/enroll/
+2. Create a free Convex account, then `npm i convex && npx convex dev`, later `npx convex deploy` for production.
+3. In App Store Connect create the app record with its bundle ID.
+
+**Each release**
+1. Point Release at the production Convex URL. Set `ITSAppUsesNonExemptEncryption` to `NO` if the app only uses
+   standard HTTPS (confirm in the export compliance question).
+2. Archive in Xcode, upload, then fill TestFlight "Test information" (description, feedback email).
+3. Tolu: add yourself as an internal tester. Owner and other players: add them as **external** testers by email or a
+   public link (up to 10,000). The first external build goes through Apple's Beta App Review, so allow time for it.
+4. Each build can be tested for 90 days; upload a new one before it expires.
+https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview
+
+**The owner and players only need to:** install Apple's TestFlight app, accept the invite, open Corners, type the
+room code. Get the owner's OK before inviting others or showing the game publicly.
+
+**Done means:** two or more people on different networks, each on a TestFlight install, finish a full match, and one
+of them can close the app mid-turn and come back to their seat.
+
 ## Build-in-public angle
 
 The post is the gift: "turned my friend's table game into a real 3D online multiplayer game
-in one weekend — SwiftUI + SceneKit + Supabase, no store account needed to play it." 15s
+in one weekend — SwiftUI + SceneKit + Convex, friends playing it on TestFlight." 15s
 clip: physical dice on a table cuts to the phone's 3D tumble landing on the same faces.
 
 ## 3D assets (ready, added 2026-12-30)

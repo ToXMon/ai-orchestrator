@@ -3,7 +3,7 @@
 Date: 2026-12-30 | Origin: Tolu's request (owner of the physical game is known to him) | Score: build for showcase + owner gift
 Platform brief: **Android, built with Google Antigravity** (agent-mode Kotlin build). The iOS
 twin brief (Cursor) is `2026-12-30-corners-ios-3d-multiplayer.md`; both share the same game
-service (Section 4), so iOS and Android players end up in the same rooms.
+service (Convex), so iOS and Android players end up in the same rooms.
 
 ## Problem / why this build
 
@@ -17,10 +17,8 @@ service (Section 4), so iOS and Android players end up in the same rooms.
 - Screens: Home (create room / join by 6-char code / rules), Lobby, **Table** (3D scene),
   Turn overlay (roll + hold), Resolution banner, Round win / elimination / match end, Rules
   panel, Rematch.
-- Data model and service: identical to the iOS brief's Section 4 (Supabase free tier:
-  anonymous auth, `rooms`/`players`/`turns`/`events`, Edge Function `roll` = server RNG
-  writing to `events` before the client sees it, one Realtime channel per room, 60s
-  reconnect grace then auto-pass).
+- Data model and service: identical to the iOS brief's "Game service: Convex" section (updated 2026-12-30). Use the
+  official Convex Android client (https://docs.convex.dev/client/android). The same mutations and `roomState` query.
 - Out of scope: public matchmaking, accounts, AI opponents, chat, monetization.
 
 ## Game rules
@@ -47,12 +45,12 @@ The six [OWNER] confirm-with-owner flags carry over; list them in the rules pane
   style. Dice outcome is ALWAYS the server's — animate a tumble (arc + rotation, 0.8-1.2s)
   onto the known result; never simulate the result locally. One directional light + soft
   shadow, no baked lighting.
-- **Notifications:** FCM push on "your roll" (Edge Function → FCM HTTP v1), free, works
+- **Notifications:** FCM push on "your roll" (Convex action → FCM HTTP v1, after v1), free, works
   sideloaded. This is the one netcode advantage over iOS v1 — keep it, it's the demo.
 
 ## Core flow
 
-Identical to the iOS brief's Section 5: home → lobby → 3D table → roll/hold → resolve →
+Identical to the iOS brief's Core flow: home → lobby → 3D table → roll/hold → resolve →
 pass → round/match end → rematch. Same motion rules: no camera moves between turns, chips
 drop softly, banners slide once.
 
@@ -64,7 +62,7 @@ drop softly, banners slide once.
 3. 3-round, 6-seat simulated match with no desync; free-roll chain correct.
 4. Elimination dims the board; round-win hearts animate; rematch resets.
 5. 60 fps tumble on a mid-range device (Pixel 6a class); join-to-table < 5s on wifi.
-6. Cross-platform proof: a move made on Android appears on iOS within 1s (Realtime).
+6. Cross-platform proof: a move made on Android appears on iOS within 1s (Convex subscription).
 
 ## Build-in-public angle
 
