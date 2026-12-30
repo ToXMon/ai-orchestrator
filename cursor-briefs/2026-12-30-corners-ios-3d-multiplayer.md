@@ -126,6 +126,27 @@ seat. Run it on two real devices against a Convex deployment. Only then build th
 Not in v1: push notifications (possible with the paid Apple account; show a "your turn" badge and a haptic while the
 app is open), matchmaking, chat, accounts.
 
+## Set up Convex with Tolu (he has no account yet; do this first)
+
+**Coding agent:** walk Tolu through these one step at a time, wait for each to work, and explain it in plain words.
+He creates the account and accepts Convex's terms himself. Never ask him to paste a password, code or key into chat.
+Stay on the Free plan: add no card and start no upgrade.
+
+1. **Check Node.js.** Run `node -v` and `npm -v`. If missing, have Tolu install the LTS release from https://nodejs.org.
+2. **Install Convex** in the project root (run `npm init -y` first if there is no `package.json`): `npm install convex`
+3. **Create the account and project.** Ask Tolu to run `npx convex dev` in his own Terminal, because it asks
+   questions. He picks **log in / create an account** (not "without an account": a local backend can't be reached by
+   other phones), signs up in the browser with GitHub, Google or email, and creates a project named `corners`.
+4. **Confirm it worked.** `.env.local` now has the deployment name and `CONVEX_URL`; a `convex/` folder exists. Keep
+   `.env.local` and any deploy key out of git. Leave `npx convex dev` running while building, and check the project
+   shows at https://dashboard.convex.dev.
+5. **Connect the app.** Add the `convex-swift` package and point Debug builds at the dev `CONVEX_URL`.
+6. **Production, before the first TestFlight upload.** Run `npx convex deploy` (show Tolu what it will push and get
+   his yes first). Point Release builds at the **production** URL, which differs from the dev one, then check a room
+   can be created and joined from two phones.
+
+Docs: https://docs.convex.dev/quickstart/swift and https://docs.convex.dev/understanding/workflow
+
 ## Core flow
 
 1. Home: display name + emoji avatar (no accounts), Create room (code + share sheet) or
@@ -162,7 +183,7 @@ app is open), matchmaking, chat, accounts.
 
 **One-time, by Tolu (needs a Mac with Xcode):**
 1. Join the Apple Developer Program, 99 USD a year: https://developer.apple.com/programs/enroll/
-2. Create a free Convex account, then `npm i convex && npx convex dev`, later `npx convex deploy` for production.
+2. Convex account, project and production deployment: "Set up Convex with Tolu" above.
 3. In App Store Connect create the app record with its bundle ID.
 
 **Each release**
