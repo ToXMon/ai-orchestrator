@@ -114,3 +114,41 @@ Wedge survives the landscape: the moat is the proof layer (SSIM gate + provenanc
 - Backend revision: the brief's Supabase free-tier line is superseded by the Neon stack Tolu already holds (Neon Postgres + Managed Auth + Object Storage for originals). The FDE notebook's Supabase auth pattern maps 1:1 (publishable key only in client, JWKS verify on backend) — the pattern carries, the vendor becomes Neon.
 - Fallbacks (recorded): self-host Better Auth on Akash if a needed plugin is missing from Neon's managed set; Clerk for Expo if the Neon RN client path fights back — Clerk is Peter Yang's prescribed route (his Lovable + Clerk + Supabase build guide) and has a free tier with prebuilt UI, at the cost of a third vendor.
 - Open item: confirm the Neon Managed Auth React Native client path against neon.com/docs/auth before wiring (their examples skew web; the Better Auth expoClient speaks the same protocol).
+
+## AMENDMENT Dec 30 2026 ~12:50pm ET: auth DECIDED — Neon Managed Better Auth
+Tolu locked it: Neon for auth. Section above ("pending Tolu's yes") is now DECIDED. Build on Neon Managed Better Auth; Sign in with Apple + Google in v1; JWKS verify server-side; secrets in Infisical; Clerk stays the documented fallback only if the Neon RN client path fails after a real attempt.
+
+## REA (Reverse Engineer Anything) — category teardown, Dec 30 2026
+Method: live iTunes Search API lookup + recent-review mining on the seven nearest competitors (script committed at cursor-briefs/tools/appstore_rea.py — the build agent re-runs it on any app id and extends the matrix before each store listing). Ratings counts are live readings from Dec 30.
+
+What the winners' users hate (1-3 star themes, verbatim mined):
+1. "Changed things I didn't ask for" is the #1 complaint across the category (Remodel AI: "Why does it change things you did not tell it to"; RoomGPT: "even when I selected decorate/furnish it changed the room's structure, walls, or layout"; DecAI: fire pit rendered on the porch plus an unrequested fence). The shell-preservation gate is not a feature, it is THE wedge. Lead every store screenshot and the GTM clips with it.
+2. Chat-refine loops that ignore the user (RoomGPT: "please change the sofa to white — no the sofa — no keep the table wood" x4). v1 refine is edit-set based (structured edits against the ledger), never free-form re-rolls.
+3. Weekly-sub rage: $9.99-10/week plans drive the ugliest reviews (double charges, $240 over six months, cannot cancel, "charged after trial ended"). v1 is free beta; the v2 ledger must ship with credits-on-render-only, in-app one-tap cancel, and price shown before any paywall touch.
+4. Silent failures billed as successes: 502s, timeouts, "premium features not working" (Reimagine). v1: a failed render auto-credits back and the stage strip shows where it died. No support ticket needed.
+5. One-photo limits: "could not capture the room with 1 photo" (AI Remodel), "needs to stitch a minimum of two photos" (RoomGPT 3-star). v1 capture flow: up to 3 angles per room, the segmenter fuses them for mask QA.
+6. Onboarding interrogation: DecAI's "million questions before any design" is called out by name. v1: photo-to-first-render in three taps max.
+7. Per-device charging (DecAI complaint): one Neon account signs in everywhere.
+
+What they get right (gold, don't skip):
+- Reimagine's credit framing ("comparing and saving costs nothing; only renders spend credits") earns its best reviews. Adopt: view/compare/save/share free forever.
+- AI Remodel's guided step flow and "style discovery" praise: the six-style picker stays, styled as the Proof Issue's editorial spread.
+- Remodel AI's fast human support earns 5-stars; an app cannot match that in v1, so automatic credit-back replaces it.
+- Idea-generation framing ("gave us awesome ideas for a future project") is how users actually talk about the category: the app sells possibilities, so proof-of-what-changed must never kill delight. Ship both: Before/After proof AND a "what else this room could be" gallery.
+
+Binding v1 requirements added by this teardown:
+- The proof view names every change and every unchanged element (change ledger = the edit set, diff chips per item).
+- Failed render = instant credit return + stage-strip error location. No dead ends.
+- Multi-angle capture (up to 3 photos) feeds segment + mask QA in v1.
+- Three-tap onboarding to first render. No pre-render questionnaire.
+- One account, all devices, one tap cancel. Beta: no paywall at all.
+- Free-forever actions: compare, save, share, watermark-free export during beta.
+
+## One-shot build checklist (Cursor/build agent)
+1. Read cursor-briefs/assets/truroom-ai-spec.md (the binding AI spec, sections 1-16 + amendments) and truroom-design-system.md before writing code.
+2. Stack: Expo (SDK 55) + Expo Router, Neon Postgres + Managed Better Auth (expoClient, Sign in with Apple + Google), Neon branches (dev branch = eval branch), Infisical for every secret, Surplus API for renders/critic/judge, preemptive-prompter 1.1m-param on-device head per spec 16 amendment (beta noncommercial).
+3. Eval rails live from day one: golden set dev/fresh/launch splits, nightly curator, SSIM gate in CI, rationale-before-verdict contracts, idempotency keys on the paid render node, stub models in unit tests.
+4. Web repo exists: github.com/ToXMon/truroom-web (0d34a12, waitlist + pipeline POC). The iOS build is a new repo; reuse the design tokens and the proof-view components from the web POC where they port.
+5. Store-listing gate: rename decision from Tolu BEFORE any public listing (TrueRoom collides, see v1 pass above). Build proceeds under the working name; no TestFlight public link until renamed.
+6. Acceptance for "demo ready": one real room photo through the full loop (photo -> segment -> edit set -> Surplus render -> SSIM gate -> provenance chips + stage strip -> share card) with zero dev-mode toggles, on a provisioned iPhone, and the flag-this-render button writing to the trace ledger.
+7. Run tools/appstore_rea.py --search on "AI room redesign" before writing the App Store listing copy; the complaint themes above are the listing's keyword seed.
