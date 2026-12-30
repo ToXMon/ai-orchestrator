@@ -4,7 +4,7 @@ clearance trail lives in truroom-brand.md, commit 5f836ee). Store copy, bundle i
 UI strings use Tirage; tagline "Your room, printed true."; icon = serif T + terracotta
 plumb bob on paper #F5F0E6 (variants in Flow project 37ebcf35, hero tile downloaded).
 Repo/alias note: this brief's filename keeps truroom for continuity; web repo may be
-renamed ToxMon/trirage-web -> tirage-web by Tolu on GitHub (his call, not the build agent).
+renamed ToxMon/tirage-web -> tirage-web by Tolu on GitHub (his call, not the build agent).
 
 # Tirage: photo-first home visualizer — iOS brief (Cursor flow)
 
