@@ -1,6 +1,6 @@
 # Tirage launch brief: dev live → TestFlight → App Store
 
-You are a coding agent on Tolu's MacBook Air, working in the private repo `ToXMon/tirage-ios` (`main` now includes PR #1 demo loop, PR #2 on-device masks/gate/voice, PR #3 live backend). Your job is to get Tirage ("Your room, printed true.") into real users' hands: first live on the Neon **dev** branch, then a **production** backend, then TestFlight, then App Store review.
+You are a coding agent on Tolu's MacBook Air, working in the private repo `ToXMon/tirage-ios` (`main` now includes PR #1 demo loop, PR #2 on-device masks/gate/voice, PR #3 live backend, PR #4 deploy-script fixes). Your job is to get Tirage ("Your room, printed true.") into real users' hands: first live on the Neon **dev** branch, then a **production** backend, then TestFlight, then App Store review.
 
 Read first: `docs/live-mode.md`, `scripts/deploy-dev.sh`, `functions/tirageapi/`, `neon.ts`, `app.json` / `app.config.*`, `eas.json`.
 
@@ -31,8 +31,8 @@ Already done on **dev** (verified Dec 30): `functions/tirageapi/migrations/0001_
 
 ---
 
-## Phase 0: Merge PR #4 first
-PR #3's deploy script had real problems: it passed the Infisical client secret as a command-line argument, wrote dev secrets to a temp file, let `neon link`/`neon deploy` write `DATABASE_URL` into `.env`, and printed `eas env:set` commands with invalid syntax. [PR #4](https://github.com/ToXMon/tirage-ios/pull/4) fixes all of that. Check its CI is green, have Tolu merge it, and use only the PR #4 version of `scripts/deploy-dev.sh`. Also from PR #4:
+## Phase 0: PR #4 is merged (Dec 30)
+[PR #4](https://github.com/ToXMon/tirage-ios/pull/4) is in `main`. It fixed PR #3's deploy script: no more secrets on the command line or in temp files, `--no-env-pull` so `neon link`/`neon deploy` don't write `DATABASE_URL` into `.env`, and valid `eas env:set` syntax. Run `git pull` and confirm `git log` shows the PR #4 merge before touching `scripts/deploy-dev.sh`. Also from PR #4:
 - `INFISICAL_KEYCHAIN_ACCOUNT` is gone; there is now one optional account variable per Keychain item (see `docs/live-mode.md`).
 - `eas env:set` uses `--name` and `--value`.
 - Native Google sign-in does NOT work with Neon's shared Google credentials (the ID token is ignored). It needs Tolu's own Google web client in Neon Auth plus an iOS client ID at build time, so Phase 1 testing uses email/password only.
@@ -41,7 +41,7 @@ PR #3's deploy script had real problems: it passed the Infisical client secret a
 - The script has only been tested against stub CLIs, never real Neon/Infisical accounts, so expect to debug the first real run.
 
 ## Phase 1: Dev backend live (tonight)
-1. `git pull` on `main` (with PR #4 merged). `npm ci`. Run the app tests and `functions/tirageapi` tests; all must pass.
+1. `git pull` on `main`. `npm ci`. Run the app tests and `functions/tirageapi` tests; all must pass.
 2. Check tools: `infisical --version`, `neon --version` (install `neonctl` if missing), `eas --version`.
 3. Check the Keychain item names the script expects (see `docs/live-mode.md` after PR #4) with `security find-generic-password -s <name>` **without** `-w`. If Tolu's items use other names, export the override variables from the doc instead of renaming anything.
 4. Run `./scripts/deploy-dev.sh`. If it asks for `neon login` / `neon link`, have Tolu do that (link to project `square-mud-24448087`, branch dev) and rerun.
