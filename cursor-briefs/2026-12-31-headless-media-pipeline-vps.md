@@ -1,6 +1,6 @@
 # VPS Brief v5: The Universal Content Engine ("Media Factory")
 
-Date: Dec 31, 2026 · v5 (v4 + the two newest repos folded in after Tolu called the miss: ToxMon/akash-deploy-skill — the content-belt skill IS the pipeline — and ToxMon/build-log-dec-2026, the 48-hour build log) · Executor: pi / AdaL on Tolu's VPS (Termius from phone) · Repo home: proposed `ToxMon/media-factory`
+Date: Dec 31, 2026 · v5 (audit appended: all 20 X-post repos, 173 own repos, 650 stars — every one accounted) (v4 + the two newest repos folded in after Tolu called the miss: ToxMon/akash-deploy-skill — the content-belt skill IS the pipeline — and ToxMon/build-log-dec-2026, the 48-hour build log) · Executor: pi / AdaL on Tolu's VPS (Termius from phone) · Repo home: proposed `ToxMon/media-factory`
 
 ## 1. Architecture: three layers
 
@@ -103,6 +103,40 @@ Tolu's own collection (newest first — the Dec 28-30 window is the working core
 | `Local-ai-private-bot-` (Botstack) | The inbox: iMessage/Telegram where onboarding questions and approval packets arrive; its own CLI already models the ask-questions-then-deploy pattern |
 | `production-ai-agents-for-media-generation` | mediafactory reference implementation + the capstone: application/prompts/rubric YAML contracts, keyframe judge RETRY/WEAK, async tickets, Spot fan-out, cost per accepted asset |
 | Google Flow (Fo-driven) | Premium avatar presenter chunks; 24 credits/chunk; identity rules in §7 |
+
+**Stars wired in (29 of 650 — full audit in `cursor-briefs/2026-12-31-source-audit.md`):**
+
+| Star | Role |
+|---|---|
+| `kunchenguid/reav` | S0 second lens: reverse-engineers any video (hook, pacing, edit, camera, look, text) beside rea-video |
+| `TubeLabHQ/youtube-research-skills` | onboarding + weekly scouts: outlier videos, niche finding, competitor validation |
+| `ericosiu/ai-marketing-skills` | F2/F6 hooks and angles library |
+| `boringmarketer/boring-marketing-skills` | marketing skills, same lane as ai-marketing |
+| `0xSero/storyboard-to-video-system` | F3/F5 planning: storyboard-to-video system (tool use only, not identity) |
+| `anomalyco/bloodshot` | F3 candidate: code-first film studio |
+| `anomalyco/baku` | 3D lane: agent-first headless Blender (CLI+MCP) |
+| `EL4CTEO/blender-skills` | 3D lane: professional Blender workflows as skills |
+| `wrong-nebula/sculta` | 3D lane: 1.2MB pure-Rust 3D engine for AI agents |
+| `AtelierPlatonAI/kg-to-3d` | 3D lane: knowledge-graph-to-3D |
+| `browser-use/video-use` | F6 repurpose option: browser-driven video automation |
+| `HKUDS/VideoRAG` | research: video RAG over reference corpora |
+| `davidondrej/cloudroom` | compute-map alternative: cloud agents (Claude Code/Codex/Pi/OpenCode) in isolated sandboxes — beam/boat alternative |
+| `matt-quant-heads-io/spool` | orchestrator alternative: Rust middleware for agent swarms |
+| `pgboxdb` | Neon alternative: lightweight Postgres for AI agents (local-first) |
+| `lxe/inference-optimization` | vLLM tuning reference for akash-llm-serve |
+| `sybil-solutions/inference-optimisation-skill` | same lane as a skill |
+| `confident-ai/deepeval` | eval tooling option for the FDE layer |
+| `Workday/seal` | eval platform reference |
+| `rasbt/local-coding-agent-evals` | evals for local coding agents (the VPS builders) |
+| `slavingia/mote` | agent-desk pattern reference: soul+memory+skills, token-frugal |
+| `milesdeutscher/3-skills-2027` | decision-calibration skills (approval-gate tuning) |
+| `heydamir/unslop` | design layer: turns vibecoded UI into designed UI |
+| `Lightricks/LTX-Desktop` | LTX desktop client — LTX is the proven video model |
+| `sybil-solutions/canvi` | canvas for a tailnet: agents publish, people edit |
+| `tonychang04/bloodbox` | sandbox option: Firecracker microVM sandboxes |
+| `Hendrixer/background-agents` | backbone source (Inngest+Neon), already wired §6b |
+| `ComposioHQ/botstack` | already wired via Local-ai-private-bot- (§5) |
+| `sybil-solutions/skill-distill` | already wired via akash-deploy-skill eval/ (§2b) |
 
 ## 6. Build-log hard rules (Dec 27-31, non-negotiable)
 
