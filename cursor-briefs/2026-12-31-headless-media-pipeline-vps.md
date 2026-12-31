@@ -1,6 +1,6 @@
-# VPS Brief v4: The Universal Content Engine ("Media Factory")
+# VPS Brief v5: The Universal Content Engine ("Media Factory")
 
-Date: Dec 31, 2026 · v4 (v3 + the Akash playbook wired in and the Inngest + Neon backbone made explicit, per Tolu) · Executor: pi / AdaL on Tolu's VPS (Termius from phone) · Repo home: proposed `ToxMon/media-factory`
+Date: Dec 31, 2026 · v5 (v4 + the two newest repos folded in after Tolu called the miss: ToxMon/akash-deploy-skill — the content-belt skill IS the pipeline — and ToxMon/build-log-dec-2026, the 48-hour build log) · Executor: pi / AdaL on Tolu's VPS (Termius from phone) · Repo home: proposed `ToxMon/media-factory`
 
 ## 1. Architecture: three layers
 
@@ -13,16 +13,20 @@ Date: Dec 31, 2026 · v4 (v3 + the Akash playbook wired in and the Inngest + Neo
 - **VPS = control plane AND cloud operator.** Orchestrator, queue, cron, FFmpeg/Remotion assembly, judge loop, state, cost ledger. Plus Akash CLI with the NEW wallet imported (fresh funding), and the Nebius SDK with existing credits. All Akash deploys/leases/teardowns and Nebius calls happen from the VPS.
 - **Nebius = primary burst GPU (credits first)**; course is Nebius-sponsored, Module 1 maps 1:1. **Akash = sustained GPU** (ComfyUI/Wan worker, faster-whisper QA). **beam.cloud = burst fallback.** **boat.dev = CPU agent sandboxes only (no GPU, per its docs).** **Google Flow = premium avatar presenter, driven by Fo on Wajo**, not automated from the VPS; stages request Flow chunks through the daily pack.
 
-## 2b. The Akash playbook (Tolu's own repos — the VPS wires from these)
+## 2b. The Akash playbook — the newest repos lead (Tolu's own, wired on the VPS)
 
-| Repo | Role in the pipeline |
+**`ToxMon/akash-deploy-skill` is the operating manual.** Written for open-weight models to follow literally (first target: DeepSeek V4.1 Flash); `install.sh` supports Claude Code, Codex, omp and **pi** — the VPS runs `./install.sh` in P0. Its `akt` CLI + own-wallet path is the tested one (3 of 3 mainnet deploys, nginx case); use it instead of any generic provider CLI.
+
+| Skill in that repo | Role in this pipeline |
 |---|---|
-| `ToxMon/akash-unsloth-finetune` | Working Akash deploy.yaml + Dockerfile + entrypoint for an H200 training job (Unsloth QLoRA, Qwen 3.5 4B, under $3). Copy this shape for any GPU job SDL; later it is the path to a custom avatar/writer fine-tune on the new wallet |
-| `ToxMon/akashlocalllm` | OpenAI-compatible vLLM serving on Akash (`ghcr.io/toxmon/akashlocalllm:main`, MODEL/HF_TOKEN/VLLM_ARGS env). This is the LLM brain the VPS agents call — deploy once, point every agent at it; proven Agent Zero integration pattern |
-| `ToxMon/awesome-akash` (fork) | The SDL examples library — copy the nearest-neighbor SDL for ComfyUI/Wan, faster-whisper and any new worker before writing one from scratch |
-| `ToxMon/akash-insider` | Community portal (Next.js/SQLite, OpenTelemetry) — reference for Akash provider-metrics/observability patterns, not pipeline infra |
-| `ToxMon/akash_community` | Empty — nothing to take |
-| Akash CLI | `provider-services` installed on the VPS in P0; new wallet imported from `/etc/media-factory.env`; deploys, leases, logs and teardowns all from the VPS |
+| `akash-deploy` | Wallet + lease management with the `akt` CLI. The executor under every GPU stage |
+| `akash-media` | Batch image/video render on a rented GPU (`batch.py`, `render.py`, `serve.py`, `jobs.json`) — the worker implementation behind S2 |
+| `akash-llm-serve` | OpenAI-compatible vLLM endpoint on Akash — the LLM brain for agents that stays off paid APIs |
+| `content-belt` | **The brief→finished-video pipeline, already written and partially proven.** 10 gated stages: brief → route the video model (licence gate) → story/script (approval gate) → character sheet + first frames (vision judge) → cost cap (ask before spend; deposit is the hard cap; one lease at a time) → render → take check (retake only failures) → save + close the lease → edit → deliver with what is weak and what it cost |
+| `akash-drama` | The drama-episode setup content-belt calls |
+| `eval/` (skill-distill) | sybil-solutions/skill-distill harness: same prompt, fresh dir, 3 trials, check script — use it to distill any new skill the VPS learns |
+
+Older Akash repos stay as references: `akash-unsloth-finetune` (H200 Unsloth QLoRA job shape, future avatar/writer fine-tune), `akashlocalllm` (predecessor of akash-llm-serve), `awesome-akash` fork (SDL examples), `akash-insider` (observability patterns only), `akash_community` (empty).
 
 ## 3. Onboarding: "start a new channel"
 
@@ -77,7 +81,14 @@ The Dec 31 X post (x.com/RoundtableSpace/status/2138519269994606893), all 20 rep
 | 19 | iamajmeena/neonclipping | F6 repurpose lane |
 | 20 | FFmpeg/FFmpeg | S3 base assembly, 1080x1920 masters |
 
-Tolu's own collection:
+Tolu's own collection (newest first — the Dec 28-30 window is the working core):
+
+| Resource | Role |
+|---|---|
+| `build-log-dec-2026` (private) | The 48-hour build log, Dec 28-30: experiments.jsonl, akash-ledger.csv, assets sorted by postability (`assets/INDEX.csv`), failures, licences. Three jobs: (1) the **F2 personal-brand mine** — `social/` holds posting rules, story angles, proof-exchanges and drafted LinkedIn/X posts, written for Antigravity to turn into build-in-public posts; (2) the eval seed for the vision judge; (3) the cost ledger's opening balance |
+| `akash-deploy-skill` | See §2b — wallet/leases, batch media, LLM serving, and content-belt, the tested brief→video pipeline |
+| `session-snippets/story-and-office-comedy` (inside build-log-dec-2026/code/) | F5 comedy corpus starter ("Deviation Report 001", "Retained Sample" both cut from these runs) |
+| `ai-avatar-reel-system` | F1 production system: 11-step pipeline, 7/10 gate, 8-beat scripts, chunk rules, test-batch-first, manifest |
 
 | Resource | Role |
 |---|---|
@@ -131,7 +142,7 @@ media-factory/
 ## 9. Phases
 
 - **P0 · Day 0.** Tolu: create the NEW Akash wallet, fund it; beam account; Nebius API key; all secrets into `/etc/media-factory.env`; confirm Termius SSH. VPS: install Akash CLI, import the new wallet, verify balance; install Nebius SDK, read credit balance; clone mediafactory + the resource repos above.
-- **P1 · Day 1-2.** Vertical slice, F1: one Tirage reel end to end, judge ≥ 7, zero spend before approval. Acceptance: a real MP4 Tolu would post.
+- **P1 · Day 1-2.** Vertical slice, F1: one Tirage reel end to end, judge ≥ 7, zero spend before approval. Fastest honest route: run the proven content-belt skill on the VPS with the Tirage brief, then wrap its stages in the orchestrator — proven beats rebuilt. Acceptance: a real MP4 Tolu would post.
 - **P2 · Week 1.** 06:30 ET cron aligned with the agent desk; Akash ComfyUI worker via SDL from the VPS; Nebius bursts; ledger live. Then the **intake agent**: `media-factory new` creates a second channel (personal brand, F2) end to end through Botstack questions.
 - **P3 · Week 2+.** F3/F4/F5 pilots, Spot fan-out, neonclipping lane, hyperframes evaluation, capstone packaging for Jan 15.
 
