@@ -1,83 +1,98 @@
-# VPS Brief: Headless Generative Media Pipeline ("Media Factory")
+# VPS Brief v2: Headless Generative Media Pipeline ("Media Factory")
 
-Date: Dec 31, 2026 · Target executor: pi / AdaL running on Tolu's VPS (driven from phone via Termius) · Repo home: proposed `ToxMon/media-factory` (new; see §6)
+Date: Dec 31, 2026 · v2 (deep pass: full Dec 31 RoundtableSpace X post, all 20 repos slugs-resolved, plus the last five days of build logs) · Executor: pi / AdaL on Tolu's VPS, driven from phone via Termius · Repo home: proposed `ToxMon/media-factory`
 
-## 1. Mission
+## 0. How this relates to what already exists
 
-Build one production pipeline that turns an idea into a finished, QA-gated social video without a human in the loop until the approval gate. First channel: **Tirage** (the daily IG/TikTok hero reel). Second: Tolu's personal accounts. After that, any channel is a config file ("headless channels"), not new code.
+Two layers, one pipeline:
 
-The architecture follows the Personalized Media Factory pattern from the course repo: **brief → agent plans + writes → GPU models generate → judge checks → regenerate → publish queue**, with cost-per-asset and evals treated as core requirements, not a bolted-on section.
+- **Agent desk** (already designed): `ai-orchestrator/cursor-briefs/2026-12-31-tirage-background-agent.md` — the 9-step daily run, five Pydantic AI agents (scout, scorer, scriptwriter, judge, captioner), Inngest checkpoints, Neon ledger, Botstack inbox. That brief is the brain. Build it as written.
+- **Media factory** (this brief): the GPU/render layer the desk calls — brief → generate → judge → regenerate → package, with cost per asset. This is also the capstone for `ToxMon/production-ai-agents-for-media-generation` (attempt 1 due **Jan 15, 2027**).
 
-## 2. Ground truth (what already exists — reuse, don't rebuild)
+This brief replaces the compute assumptions in the agent brief: generation no longer assumes Google Flow only; the VPS now owns Akash and Nebius directly.
 
-| Asset | Where | What to take from it |
-|---|---|---|
-| Reel system | `ToxMon/ai-avatar-reel-system` | 8-beat script format, 7/10 scoring gate, approval gate rules |
-| UGC roadmap | `ToxMon/ugc-expert` | 30-day content calendar, posting cadence, QA checklist (Ideabrowser idea 8179 rubric) |
-| Media factory course | `ToxMon/production-ai-agents-for-media-generation` (fork of DataTalksClub) | Module 1 (GPU jobs/endpoints, cost), Module 2 (agent loop, GPU tools over MCP, planner/generator/reviewer), Module 3 (fan-out, spot, cost per asset), Module 4 (evals, tracing, SLOs). **This pipeline doubles as the capstone — attempt 1 is due Jan 15, 2027** |
-| Media director | `ToxMon/media-director-skill` | Skill file driving generation quality/taste |
-| Agent briefs | `ToxMon/ai-orchestrator` | Background-agent brief pattern; this file lives there too |
-| Assets today | Google Drive folder `10o0zavTZN6_5t0vdFX_o5W4LzIpvUytt` + Google Flow project `37ebcf35-8904-46f1-9893-a1072633397a` | Day-2 chunks 1-3 already rendered and QA'd |
+## 1. Ground truth (reuse, don't rebuild)
 
-## 3. Compute map (the load-bearing decision)
+| Asset | Take from it |
+|---|---|
+| `ai-avatar-reel-system` | 11-step production pipeline, 7/10 story gate, 8-beat scripts, chunk rules (4/6/8s, ≤18 words), test-batch-first, manifest per take, caption/caption-funnel specs, `script-packs/01-the-16gb-trap` as the worked example |
+| `ugc-expert` | The wedge: one avatar → pipeline → $4-5/video → build in public → SEO/GEO. `docs/02-greg-isenberg.md` (system layer), `docs/01-peter-yang.md` + `07` (production layer), `docs/05` (prompt frameworks), `docs/06` (anti-slop craft), ideabrowser QA rubric doubles as judge rubric |
+| `media-director-skill` (v3) | Typed judge verdicts PASS/RETRY/WEAK, fixtures, false-acceptance-first, pinned judge, caps in code, taste ledger, Muse 2 realism rules |
+| `production-ai-agents-for-media-generation` | `examples/mediafactory/` is the reference implementation to copy: `applications/<app>/{application.yaml,prompts.yaml,rubric.yaml}`, `records.csv`, `config/models.yaml` + `lora_config.yaml`, brief.json, keyframe judge (RETRY regenerates, WEAK stops before video), persisted async tickets, Spot Job fan-out, cost per accepted asset |
+| Day 1-2 build logs (Tirage) | Hard-won rules, §4 below |
+| Drive folder `10o0zavTZN6_5t0vdFX_o5W4LzIpvUytt` | Asset home for Fo-driven work; VPS mirrors finished masters there |
 
-Different clouds do different jobs. Do not mix them.
+## 2. Compute map (revised per Tolu, Dec 31)
 
-- **VPS = control plane AND Akash/Nebius operator.** Orchestrator, job queue, cron, FFmpeg/Remotion assembly, judge loop, state (SQLite is enough), cost ledger. pi and AdaL run here; Tolu drives them from his phone via Termius. The VPS also runs the Akash CLI with Tolu's wallet imported, so every Akash deploy, lease and teardown happens from the VPS — same for the Nebius SDK/API with Tolu's existing credits.
-- **boat.dev = CPU agent sandboxes only. Its own docs say there is no GPU on any size.** Use it (optional) as burst sandboxes for coding/research agents — never as the media GPU layer. EU-only regions; fine for orchestration work.
-- **Nebius = primary burst GPU (Tolu's credits; spend them first).** Endpoints/Jobs per course Module 1 — the course is Nebius-sponsored, so its material maps 1:1. Use credits before paying Akash or beam.
-- **beam.cloud = burst GPU fallback.** Serverless, pay-per-second, fast cold start. Takes over when Nebius credits run dry or a burst needs a different model. Trial credit on signup.
-- **Akash = sustained GPU.** SDL deployment of a long-running worker (e.g. ComfyUI/Wan image+video, faster-whisper for QA transcription). Cheapest for daily volume; Tolu funds the wallet once. Deploys come from the VPS (see above). He already has `ToxMon/akash-*` repos for reference.
-- **Google Flow = premium avatar video.** Browser-bound (Google account + credits), proven to need a human-supervised agent; it stays driven by Fo on Wajo, not automated from the VPS. The pipeline treats Flow as an external tool: a stage can emit "request hero shot" to the daily pack and Fo renders it.
+- **VPS = control plane AND cloud operator.** Orchestrator, queue, cron, FFmpeg/Remotion assembly, judge loop, SQLite/Neon state, cost ledger. **Plus: Akash CLI with the NEW wallet imported (Tolu is creating a fresh wallet and funding it — P0), and the Nebius SDK with his existing credits.** Every Akash deploy/lease/teardown and every Nebius endpoint call happens from the VPS. pi and AdaL drive it all from Termius.
+- **Nebius = primary burst GPU (credits; spend first).** Endpoints/Jobs per course Module 1; the course is Nebius-sponsored so its material maps 1:1. Track credit burn separately in the ledger.
+- **Akash = sustained GPU.** SDL deployment of the long-running worker (ComfyUI/Wan for image+video, faster-whisper for QA). Funded by the new wallet; deploys from the VPS.
+- **beam.cloud = burst fallback** when Nebius credits run dry or a burst needs a different model. Pay-per-second, fast cold start.
+- **boat.dev = CPU agent sandboxes only (its docs: no GPU on any size).** Optional burst sandboxes for coding/research agents. Never the media GPU layer. EU regions.
+- **Google Flow = premium avatar presenter.** Browser-bound (Google account + credits), needs supervised agent; stays driven by Fo on Wajo. The pipeline treats Flow as an external tool: a stage emits "request avatar chunk" into the daily pack and Fo renders, QAs (whisper) and drops the file in Drive.
 
-## 4. Pipeline spec
+## 3. The X post, mapped — all 20 repos
 
-One stage, one default tool, one alternate. Exact repo slugs from the Dec 31 post (x.com/RoundtableSpace/status/2138519269994606893) — pull them from the post when cloning.
+Post: x.com/RoundtableSpace/status/2138519269994606893 (Dec 31, 2026). Its own advice: pick one per step. Here is the pick per stage, everything else parked with a reason.
 
-- **S0 Idea research.** Default: Rea Video (reverse-engineers a viral reference shot by shot). Alternate: Popost (paste a viral post, remake it). Output: shot sheet + hook.
-- **S1 Script.** 8-beat format from `ai-avatar-reel-system`, written by the VPS LLM. Output: `script.yaml` (beats, VO lines, b-roll notes).
-- **S2 Generate.**
-  - Visual: Akash worker (ComfyUI/Wan) as default; beam function for bursts. Character consistency via the Me avatar reference images.
-  - Voice: Voicebox (local on VPS GPU or beam) for VO; ACE-Step for music beds.
-  - Premium avatar shots: routed to Fo/Flow (see §3).
-- **S3 Assemble.** FFmpeg (9:16 master). Remotion when a channel wants template-driven variants (16:9 cutdowns, carousels).
-- **S4 QA gate.** The 7/10 scoring gate from `ai-avatar-reel-system`, implemented as a multimodal judge per course Module 4: separate judge passes for face/identity match, hook strength, audio sync, caption correctness. Score < 7 → regenerate the failed beat, max 2 loops, then human review.
-- **S5 Publish queue.** Nothing posts automatically. Assets land in a `publish-queue/` folder + a notification; Tolu (or Fo) approves and posts. **Approval gate before posting is a hard rule.**
+| # | Repo | Stage | Verdict |
+|---|---|---|---|
+| 1 | JuneYaooo/rea-video | S0 idea | **DEFAULT** — reverse-engineer a viral reel shot by shot; feeds the story bank |
+| 2 | PopostAI/popost | S0 idea | Alternate — paste-and-remake when no reference video exists |
+| 3 | artemnovitckii/claude-animation-skills | S2 visual | Parked for style channels (PS2/Sims looks) — not the Tirage avatar format |
+| 4 | fahniazz/shorts-studio-skills | S2 visual | Parked (cartoon/Minecraft shorts) |
+| 5 | xikhar/papercraft | S2 visual | Parked (style channel) |
+| 6 | JDhruv14/line-art-animation | S2 visual | Parked (style channel) |
+| 7 | sarpstar/cinecode | S2 visual | Alternate for narrative one-offs; skip for daily avatar reels |
+| 8 | doorlessai/explainer-video | S2 visual | Alternate — Vox-style explainers if a channel pivots to education |
+| 9 | petergpt/cpp-3d-styles | S2 visual | Parked |
+| 10 | 3b1b/manim | S2 visual | **Keep for data/math inserts** — animated charts beat generated text (replaces "editor-built number cards" when motion is needed) |
+| 11 | ahujasid/mcp-for-blender | S2 visual | Parked until a channel needs real 3D |
+| 12 | mrdoob/three.js | S2/S3 | Parked; useful later for web-embed teasers |
+| 13 | Comfy-Org/ComfyUI | S2 visual | **DEFAULT volume worker** — self-hosted on Akash, Me-avatar LoRA/reference for consistency |
+| 14 | heygen-com/hyperframes | S2 visual | Watch — describe-then-edit video could replace per-shot regen loops; evaluate in P3 |
+| 15 | remotion-dev/remotion | S3 assemble | **DEFAULT for templated variants** (16:9 cutdowns, carousels); FFmpeg for plain cuts |
+| 16 | jamiepine/voicebox | S2 audio | **DEFAULT VO** — local/self-hosted; keeps avatar voice off paid APIs |
+| 17 | ACE-Music/ACE-Music-V1-Flash | S2 audio | **DEFAULT music beds** — prompt-to-song; music always added in the editor, never inside avatar chunks |
+| 18 | Forward-Future/scarlet | S4 edit | Alternate — retake-cutting for talking-head sourcing; Tirage assembles from chunks instead |
+| 19 | iamajmeena/neonclipping | S4 repurpose | **Keep for lane 2** — long streams (Spaces, build logs) → captioned shorts |
+| 20 | FFmpeg/FFmpeg | S3 assemble | **DEFAULT base** — 1080x1920 masters, caption burns, mux |
 
-## 5. AI/FDE layer (core, not bolted-on)
+## 4. Build-log rules, encoded as hard requirements (Dec 27-31)
 
-- Job ledger: every generation call logged with stage, tool, GPU seconds, cost, outcome (SQLite).
-- Cost-per-asset computed per run and surfaced in the daily pack.
-- Tracing on the agent loop (the course repo's Module 4 tooling).
-- Evals: the judge IS the eval; keep prompts + scores in the ledger so regressions are visible.
-- Spot-interruption design on Akash/beam bursts: checkpoint + retry per course Module 3.
+1. **Identity lock is Flow's weak point.** Day 2: one chunk failed with NO avatar attached (bearded white man), and beat 3 failed even WITH the Me avatar chip attached. Rules: never submit without the Me avatar ingredient; verify the first frame before polling to completion; one resubmission max per chunk, then human review; never resend an identical failed prompt (Day 10 MDF rule — vary or stop).
+2. **Stills before clips.** Day 1's "empty room" came back furnished (96-credit day). Lock the still, then animate.
+3. **Chunk discipline:** 4/6/8s, ≤18 spoken words, numbers spelled out, locked presenter block verbatim, wardrobe rotation noted per day (navy day 2).
+4. **Cost model:** 24 credits per Flow chunk; a day-1 3-shot cut cost 96 credits. Budget lines go in the ledger per asset.
+5. **QA:** faster-whisper transcription must match the scripted line; frame checks for identity, duration, aspect, silence, watermark. Muted watch (captions alone must carry it).
+6. **Real products get real screen captures** — never generated screens. Text-critical graphics are editor-built (or Manim), never model-generated.
+7. **Security:** a live-looking OpenAI key sits in the Day 12 n8n workbook — Tolu rotates it; nothing from that file ever gets copied into the VPS or any repo. Secrets live only in `/etc/media-factory.env`, never in git.
 
-## 6. Proposed repo layout
+## 5. Pipeline spec (mediafactory contracts)
+
+- Input: `channels/<channel>.yaml` (application.yaml + prompts.yaml + rubric.yaml per channel) + `records.csv` (one row per video: story id, hook variant, source links).
+- Stages: S0 idea (Rea Video/Popost) → S1 script (8-beat, three hooks) → S2 generate (Nebius/Akash GPU: ComfyUI/Wan stills→clips; Voicebox VO; ACE bed; Manim data inserts; Flow hero chunks via Fo) → S3 assemble (FFmpeg base, Remotion variants) → S4 judge (media-director typed verdicts + ideabrowser rubric; RETRY ≤ 2, WEAK → human) → S5 publish queue (hard approval gate; IG Graph API only at milestone 3; TikTok stays one-tap).
+- Every generation call carries an idempotency key; async tickets persist across restarts; Spot interruption = checkpoint + retry.
+
+## 6. AI/FDE layer (core, per standing preference)
+
+Job ledger (stage, tool, GPU seconds, cash vs Nebius-credits, outcome); cost per accepted asset; agent-loop tracing; the judge IS the eval (prompts + scores versioned); taste ledger line per accepted asset; daily cost cap in code ($2/day cash; Nebius credits reported at $0 cash + burn rate).
+
+## 7. Repo layout
 
 ```
 media-factory/
-  orchestrator/      # queue, agent loop, scheduler
-  workers/           # Akash SDL files + beam function defs
-  tools/             # MCP wrappers for GPU models, voice, music
-  channels/          # tirage.yaml, personal.yaml, ...
-  evals/             # judge prompts, scoring rubric, examples
-  docs/              # runbook, cost model
+  orchestrator/   workers/   tools/   channels/   evals/   docs/
 ```
+Workers hold Akash SDL files (deployed by the VPS's CLI) and beam function defs; channels holds tirage.yaml first, personal.yaml second.
 
-## 7. Phone control plane
+## 8. Phases
 
-Tolu's existing loop stays: Termius → VPS → pi/AdaL. **Everything Akash and Nebius is now the VPS's job too**: Akash CLI + wallet import (P0), SDL files in `workers/`, deploy/lease/teardown, Nebius endpoints and credit-burn tracking. Add a thin Telegram bot (status, approve, trigger, cost) only if it earns its keep. Fo on Wajo keeps: Flow rendering, daily 9am pack, QA transcription checks — and hands day-2+ asset generation over to the VPS pipeline as soon as P1 passes.
-
-## 8. Phased plan with acceptance criteria
-
-- **P0 · Day 0:** Tolu's side (~30 min): fund Akash wallet; create beam account; put keys (LLM API, beam token, Nebius API key, Akash mnemonic, image-model endpoint) in `/etc/media-factory.env` (never in git). VPS side: install the Akash CLI and import the wallet from the env mnemonic (nodes: `rpc.akashnet.io`; verify balance + key with `provider-services keys list`), install the Nebius SDK, and confirm the credit balance before the first deploy.
-- **P1 · Day 1-2 (vertical slice):** one Tirage reel end to end: brief in → script → 3 generated shots on GPU → VO → FFmpeg cut → judge score ≥ 7 → file in `publish-queue/`. Zero spend before the approval gate. Acceptance: a real MP4 Tolu would post.
-- **P2 · Week 1:** daily 9am cron; Akash ComfyUI worker deployed via SDL **from the VPS**; Nebius endpoints tried first for bursts while credits last; cost ledger tracks Akash spend and Nebius credit burn separately; judge wired to the 7/10 gate.
-- **P3 · Week 2+:** fan-out per Module 3 (spot, retries, cost per asset), `channels/` configs beyond Tirage, capstone packaging for Jan 15.
+- **P0 · Day 0.** Tolu: create NEW Akash wallet, fund it; beam account; Nebius API key; all secrets into `/etc/media-factory.env` on the VPS; confirm Termius SSH. VPS: install Akash CLI, import the new wallet from env, verify balance; install Nebius SDK, read credit balance; clone mediafactory + the reel-system skill.
+- **P1 · Day 1-2 (vertical slice).** One Tirage reel end to end: story → script → 3 GPU shots → VO → FFmpeg cut → judge ≥ 7 → `publish-queue/`. Zero spend before approval. Acceptance: a real MP4 Tolu would post.
+- **P2 · Week 1.** 06:30 ET cron (aligned with the agent desk); Akash ComfyUI worker up via SDL from the VPS; Nebius endpoints for bursts; ledger live; judge wired.
+- **P3 · Week 2+.** Fan-out (Spot, retries, cost per asset), `channels/` beyond Tirage, neonclipping repurpose lane, hyperframes evaluation, capstone packaging for Jan 15.
 
 ## 9. Guardrails
 
-- No credit spend and no posting without Tolu's explicit yes (existing standing rule).
-- Daily GPU cost cap enforced in the orchestrator (config value; start at $2/day). Nebius credits burn against the same cap, reported as $0 cash / credits remaining.
-- Secrets in env only; no keys, mnemonics or tokens in any file that could be committed.
-- Do not attempt to automate Google Flow from the VPS.
+No credit spend and no posting without Tolu's explicit yes (both gates). Daily cap in code. Secrets env-only. Never automate Flow from the VPS. Original stories only; every claim traces to a named primary source; generated footage disclosed per platform rules.
