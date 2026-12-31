@@ -1,6 +1,6 @@
-# VPS Brief v3: The Universal Content Engine ("Media Factory")
+# VPS Brief v4: The Universal Content Engine ("Media Factory")
 
-Date: Dec 31, 2026 · v3 (v2's deep pass extended per Tolu's directive: the pipeline must make ANYTHING — personal brand, mini-series dramas, headless educational, comedy — and "start a new YouTube channel" must trigger an intake that asks questions and orchestrates everything; every content/media resource Tolu has compiled goes in) · Executor: pi / AdaL on Tolu's VPS (Termius from phone) · Repo home: proposed `ToxMon/media-factory`
+Date: Dec 31, 2026 · v4 (v3 + the Akash playbook wired in and the Inngest + Neon backbone made explicit, per Tolu) · Executor: pi / AdaL on Tolu's VPS (Termius from phone) · Repo home: proposed `ToxMon/media-factory`
 
 ## 1. Architecture: three layers
 
@@ -12,6 +12,17 @@ Date: Dec 31, 2026 · v3 (v2's deep pass extended per Tolu's directive: the pipe
 
 - **VPS = control plane AND cloud operator.** Orchestrator, queue, cron, FFmpeg/Remotion assembly, judge loop, state, cost ledger. Plus Akash CLI with the NEW wallet imported (fresh funding), and the Nebius SDK with existing credits. All Akash deploys/leases/teardowns and Nebius calls happen from the VPS.
 - **Nebius = primary burst GPU (credits first)**; course is Nebius-sponsored, Module 1 maps 1:1. **Akash = sustained GPU** (ComfyUI/Wan worker, faster-whisper QA). **beam.cloud = burst fallback.** **boat.dev = CPU agent sandboxes only (no GPU, per its docs).** **Google Flow = premium avatar presenter, driven by Fo on Wajo**, not automated from the VPS; stages request Flow chunks through the daily pack.
+
+## 2b. The Akash playbook (Tolu's own repos — the VPS wires from these)
+
+| Repo | Role in the pipeline |
+|---|---|
+| `ToxMon/akash-unsloth-finetune` | Working Akash deploy.yaml + Dockerfile + entrypoint for an H200 training job (Unsloth QLoRA, Qwen 3.5 4B, under $3). Copy this shape for any GPU job SDL; later it is the path to a custom avatar/writer fine-tune on the new wallet |
+| `ToxMon/akashlocalllm` | OpenAI-compatible vLLM serving on Akash (`ghcr.io/toxmon/akashlocalllm:main`, MODEL/HF_TOKEN/VLLM_ARGS env). This is the LLM brain the VPS agents call — deploy once, point every agent at it; proven Agent Zero integration pattern |
+| `ToxMon/awesome-akash` (fork) | The SDL examples library — copy the nearest-neighbor SDL for ComfyUI/Wan, faster-whisper and any new worker before writing one from scratch |
+| `ToxMon/akash-insider` | Community portal (Next.js/SQLite, OpenTelemetry) — reference for Akash provider-metrics/observability patterns, not pipeline infra |
+| `ToxMon/akash_community` | Empty — nothing to take |
+| Akash CLI | `provider-services` installed on the VPS in P0; new wallet imported from `/etc/media-factory.env`; deploys, leases, logs and teardowns all from the VPS |
 
 ## 3. Onboarding: "start a new channel"
 
@@ -91,6 +102,13 @@ Tolu's own collection:
 5. QA: faster-whisper transcript must match the scripted line; frame checks (identity, duration, aspect, silence, watermark); muted-watch test.
 6. Real products get real screen captures; text-critical graphics are editor-built or Manim, never model-generated.
 7. Secrets only in `/etc/media-factory.env`, never in git or chat (the Day 12 workbook's live-looking OpenAI key is being rotated; nothing from that file gets copied anywhere).
+
+## 6b. Orchestration backbone: Inngest + Neon (the Hendrixer background-agents pattern)
+
+- **Inngest** is the spine: one durable function per pipeline run; each stage (gate, scout, score, script, approval-1, generate, judge, package, approval-2, verify) is a step with a wait/resume checkpoint. Tool-policy tiers (read / write / approval / help / terminal) decide what each step may touch; scoped approvals carry a state-version recheck; **every generation call gets an idempotent action ID** so a retry never double-spends. Run Inngest Dev Server on the VPS; move to Inngest Cloud free tier only if the VPS restarts hurt.
+- **Neon Postgres** (cloud database) is the single source of truth shared by the agent desk and the media factory: tables `runs`, `proposals`, `decisions`, `assets`, `evals`, `taste_ledger`, `cost`. The VPS, the GPU workers, and Fo's Flow bridge all read and write here; nothing important lives only in a worker's memory.
+- **Flow-request bridge**: a stage that needs a premium Flow chunk writes a `flow_requests` row (beat, prompt, deadline). Fo picks requests up in the 9am pack, renders in Flow, runs the whisper QA, drops the asset in the Drive folder, and writes the result row back. The pipeline never touches Flow directly.
+- Same pattern governs cloud-side work everywhere: Inngest waits, Neon remembers, wallets and keys stay in env.
 
 ## 7. The FDE spine (Ed Donner inspiration, standing preference)
 
